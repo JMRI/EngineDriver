@@ -206,6 +206,8 @@
     <string name="prefHideSliderAndSpeedButtonsTitle">Skrýt posuvník i tlačítka rychlosti?</string>
     <string name="prefHideSliderAndSpeedButtonsSummary">Nezobrazovat posuvník rychlosti ani tlačítka rychlosti.\nPoznámka: Přepíše volby \'Skrýt posuvník\', \'Výška posuvníku\' a \'Zobrazit tlačítka rychlosti\'.</string>
 
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesTitle">Skrýt posuvník A tlačítka rychlosti u následujících škrticích klapek?</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesSummary">Zobrazit funkční tlačítka pouze pro druhý a následující ovladač plynu.\n\\nNení podporováno u všech rozvržení ovladačů plynu. Pouze pro Consists/MU.</string>
     <string name="prefDirChangeWhileMovingTitle">Změna směru během jízdy?</string>
     <string name="prefDirChangeWhileMovingSummary">Povolit změnu směru během jízdy.</string>
     <string name="prefStopOnDirectionChangeTitle">Zastavit při změně směru?</string>
@@ -239,6 +241,8 @@
     <string name="prefGamePadSpeedChangeAccelerationPeriodSummary">Pouze pro klávesnice. Pouze příkazy \'Num *\' a \'Num /\'. Tečka pro rozpoznání rychlého stisknutí tlačítka hlasitosti (v milisekundách)</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumTitle">Maximální rychlost klávesnice Změna zrychlení</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumSummary">Pouze pro klávesnice. Pouze příkazy \'Num *\' a \'Num /\'. Násobitel kroku rychlosti, pokud je tlačítko hlasitosti stisknuto rychle. Nejužitečnější pro rotační enkodér.</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeTitle">Mrtvé zóny klávesnice</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeSummary">Pouze pro klávesnice s přepínáním rozložení plynu. Pouze příkazy „Num *“ a „Num /“. Počet kroků blízkých nule, které nezmění rychlost.</string>
     <string name="prefGamePadTitle">Předvolby Gamepad\/USB</string>
     <string name="prefGamePadSummary">Zvolte typ Gamepad\/USB a ostatní volby</string>
     <string name="prefGamePadTypeTitle">Typ Gamepad\/USB</string>

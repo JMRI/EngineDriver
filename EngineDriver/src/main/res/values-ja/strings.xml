@@ -522,6 +522,8 @@
     <string name="prefDeviceSoundsMomentumSummary">ステップ変化ごとの遅延 (運動量) (ミリ秒単位) (0 ～ 2000)</string>
     <string name="prefDeviceSoundsMomentumTitle">電話の勢い</string>
     <string name="prefDirChangeWhileMovingSummary">移動時に方向転換を許可します。</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesTitle">後続のスロットル操作時にスライダーと速度ボタンを非表示にする？</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesSummary">2番目以降のスロットルでのみ機能ボタンを表示します。\n\nすべてのスロットルレイアウトでサポートされているわけではありません。編成/MUのみに対応しています。</string>
     <string name="prefDirChangeWhileMovingTitle">移動中に方向転換？</string>
 
     <string name="prefDirectionButtonLongPressDelaySummary">方向ボタンの長押しは何ミリ秒になりますか。</string>
@@ -649,6 +651,8 @@
     <string name="prefGamePadSpeedChangeAccelerationPeriodSummary">キーボード専用。「Num *」と「Num /」コマンドのみ使用可能。音量ボタンが素早く押されたかどうかを認識するためのピリオド（ミリ秒単位）。</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumTitle">キーボードの最大速度変化加速度</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumSummary">キーボード専用。「Num *」と「Num /」コマンドのみ。ボリュームボタンを素早く押した場合のスピードステップ乗数。ロータリーエンコーダーに最適。</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeTitle">キーボードのデッドゾーン</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeSummary">スロットルレイアウトを切り替えられるキーボードのみ。「Num *」と「Num /」コマンドのみ。速度を変更しないゼロに近いステップ数。</string>
     <string name="prefGamePadTitle">ゲームパッドの設定</string>
 
     <string name="prefGamePadTypeSummary">ゲームパッドを最もサポートするオプションを選択してください。</string>

@@ -219,6 +219,8 @@
     <string name="prefHideSliderAndSpeedButtonsSummary">不显示速度滑块和速度按钮。
         \n注意：覆盖\'隐藏滑块\'、\'滑块高度\'和\'显示速度按钮\'选项。</string>
 
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesTitle">在后续油门踏板上隐藏滑块和速度按钮？</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesSummary">仅显示第二及后续油门的功能按钮。\n\n并非所有油门布局都支持此功能。仅适用于编组/多单元列车。</string>
     <string name="prefDirChangeWhileMovingTitle">移动时改变方向？</string>
     <string name="prefDirChangeWhileMovingSummary">允许移动时改变方向</string>
     <string name="prefStopOnDirectionChangeTitle">改变方向时停止？</string>
@@ -254,6 +256,8 @@
     <string name="prefGamePadSpeedChangeAccelerationPeriodSummary">仅适用于键盘。“Num *”和“Num /”命令。句点用于识别音量按钮是否被快速按下（以毫秒为单位）。</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumTitle">键盘最大速度变化加速度</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumSummary">仅适用于键盘。“Num *”和“Num /”命令。快速按下音量按钮时，速度步进倍增器生效。最适用于旋转编码器。</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeTitle">键盘死区</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeSummary">仅适用于可切换油门布局的键盘。仅支持“Num *”和“Num /”命令。接近零的步数不会改变速度。</string>
     <string name="prefGamePadTitle">游戏手柄\/USB偏好设置</string>
     <string name="prefGamePadSummary">选择游戏手柄\/USB类型及相关选项</string>
     <string name="prefGamePadTypeTitle">游戏手柄\/USB类型</string>

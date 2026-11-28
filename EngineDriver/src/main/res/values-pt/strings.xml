@@ -183,6 +183,8 @@
     <string name="prefHideSliderSummary">Não mostrar acelerador, usar botões de velocidade.</string>
     <string name="prefHideSliderAndSpeedButtonsTitle">Escond. Acel. E Botões de velocidade?</string>
     <string name="prefHideSliderAndSpeedButtonsSummary">Não mostrar nem acelerador nem botões de velocidade.\nNota: Ignora as opções  \'Esconder Acelerador\', \'Altura Acelerador\' e \'Mostrar Botões velocidades\' .</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesTitle">Ocultar os botões deslizantes e de velocidade nos aceleradores subsequentes?</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesSummary">Exibir apenas os botões de função do segundo e dos manetes subsequentes.\n\\nNão compatível com todos os layouts de manetes. Apenas para composições/unidades múltiplas.</string>
     <string name="prefDirChangeWhileMovingTitle">Inversão direção em movimento?</string>
     <string name="prefDirChangeWhileMovingSummary">Permitir inversão de direção em movimento.</string>
     <string name="prefStopOnDirectionChangeTitle">Parar ao inverter direção?</string>
@@ -210,6 +212,8 @@
     <string name="prefGamePadSpeedChangeAccelerationPeriodSummary">Apenas para teclados. Somente comandos \'Num *\' e \'Num /\'. Ponto para reconhecer se o botão de volume foi pressionado rapidamente (em milissegundos).</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumTitle">Aceleração de mudança de velocidade máxima do teclado</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumSummary">Apenas para teclados. Somente comandos \'Num *\' e \'Num /\'. Multiplicador de velocidade se o botão de volume for pressionado rapidamente. Mais útil para um codificador rotativo.</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeTitle">Zona morta do teclado</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeSummary">Apenas para teclados com troca de layouts de aceleração. Somente comandos \'Num *\' e \'Num /\'. O número de passos próximos de zero que não alteram a velocidade.</string>
     <string name="prefGamePadTitle">Preferências Gamepad\/USB</string>
     <string name="prefGamePadSummary">Escolha do tipo de Gamepad\/USB e outras opções</string>
     <string name="prefGamePadTypeTitle">Tipo de Gamepad\/USB</string>

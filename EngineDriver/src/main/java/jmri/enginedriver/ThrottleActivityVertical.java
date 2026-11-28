@@ -277,11 +277,12 @@ public class ThrottleActivityVertical extends ThrottleActivity {
 
         for (int throttleIndex = 0; throttleIndex < mainapp.maxThrottlesCurrentScreen; throttleIndex++) {
 
-            //show speed buttons based on pref
-            vsbSpeeds[throttleIndex].setVisibility(View.VISIBLE); //always show as a default
-            if (prefs.getBoolean("prefHideSlider", getResources().getBoolean(R.bool.prefHideSliderDefaultValue))) {
-                vsbSpeeds[throttleIndex].setVisibility(View.GONE);
-            }
+            //show sliders and speed buttons based on pref
+            int thisSlidersVisible = ( (prefHideSlider) || ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE)) ) ? View.GONE : View.VISIBLE;
+//            llSetSpeeds[throttleIndex].setVisibility(thisSlidersVisible);
+
+            bStops[throttleIndex].setVisibility(thisSlidersVisible);
+            vsbSpeeds[throttleIndex].setVisibility(thisSlidersVisible);
         }
 
         // update the direction indicators
@@ -342,7 +343,7 @@ public class ThrottleActivityVertical extends ThrottleActivity {
         stopButtonParams.bottomMargin = prefVerticalStopButtonMargin;
         stopButtonParams.height = speedButtonHeight;
 
-        if (prefs.getBoolean("prefHideSlider", getResources().getBoolean(R.bool.prefHideSliderDefaultValue))) {
+        if (prefHideSlider) {
             speedButtonHeight = (int) ((screenHeight
                     - stopButtonParams.topMargin
                     - stopButtonParams.bottomMargin
@@ -351,19 +352,19 @@ public class ThrottleActivityVertical extends ThrottleActivity {
 
         for (int throttleIndex = 0; throttleIndex < mainapp.maxThrottlesCurrentScreen; throttleIndex++) {
             //show speed buttons based on pref
-            if (prefs.getBoolean("prefDisplaySpeedButtons", false)) {
-                bLeftSpeeds[throttleIndex].setVisibility(View.VISIBLE);
-                bRightSpeeds[throttleIndex].setVisibility(View.VISIBLE);
 
+            int thisSpeedButtonsVisible = ( (!prefDisplaySpeedButtons) || ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE))) ? View.GONE : View.VISIBLE;
+
+            bLeftSpeeds[throttleIndex].setVisibility(thisSpeedButtonsVisible);
+            bRightSpeeds[throttleIndex].setVisibility(thisSpeedButtonsVisible);
+
+            if (prefDisplaySpeedButtons) {
                 bLeftSpeeds[throttleIndex].getLayoutParams().width = LinearLayout.LayoutParams.MATCH_PARENT;
                 bLeftSpeeds[throttleIndex].getLayoutParams().height = speedButtonHeight;
                 bLeftSpeeds[throttleIndex].requestLayout();
                 bRightSpeeds[throttleIndex].getLayoutParams().width = LinearLayout.LayoutParams.MATCH_PARENT;
                 bRightSpeeds[throttleIndex].getLayoutParams().height = speedButtonHeight;
                 bRightSpeeds[throttleIndex].requestLayout();
-            } else {
-                bLeftSpeeds[throttleIndex].setVisibility(View.GONE);
-                bRightSpeeds[throttleIndex].setVisibility(View.GONE);
             }
 
 //            bStops[throttleIndex].getLayoutParams().height = (int) (speedButtonHeight * 0.8);

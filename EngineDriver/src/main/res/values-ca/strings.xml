@@ -171,6 +171,8 @@
     <string name="prefHideSliderSummary">No mostris el control lliscant de velocitat, utilitza les tecles de velocitat</string>
     <string name="prefHideSliderAndSpeedButtonsTitle">Amaga el control lliscant i tecles de velocitat?</string>
     <string name="prefHideSliderAndSpeedButtonsSummary">No mostra ni la tecla lliscant de la velocitat ni la velocitat. \nNota: Ignora les opcions \'Amaga control lliscant\', \'Alçada control lliscant\' i \'Mostra tecles de velocitat\'</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesTitle">Voleu amagar el control lliscant I els botons de velocitat en els acceleradors posteriors?</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesSummary">Només es mostren els botons de funció en segones i posteriors manetes de control.\n\\nNo és compatible amb totes les disposicions de manetes de control. Només per a Consists/MU.</string>
     <string name="prefDirChangeWhileMovingTitle">Canviar direcció mentre circules?</string>
     <string name="prefDirChangeWhileMovingSummary">Permet canvi de direcció mentre circules</string>
     <string name="prefStopOnDirectionChangeTitle">Aturar al canviar de direcció?</string>
@@ -198,6 +200,8 @@
     <string name="prefGamePadSpeedChangeAccelerationPeriodSummary">Només per a teclats. Només les ordres \'Num *\' i \'Num /\'. Període per reconèixer si es prem el botó de volum ràpidament (en mil·lisegons).</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumTitle">Acceleració del canvi de velocitat màxima del teclat</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumSummary">Només per a teclats. Només les ordres \'Num *\' i \'Num /\'. Multiplicador de passos de velocitat si es prem ràpidament el botó de volum. Més útil per a un codificador rotatiu.</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeTitle">Zona morta del teclat</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeSummary">Només per a teclats amb distribució de l\'accelerador commutable. Només ordres \'Num *\' i \'Num /\'. El nombre de passos propers a zero que no canviaran la velocitat.</string>
     <string name="prefGamePadTitle">Preferències de gamepad\/USB</string>
     <string name="prefGamePadSummary">Escull tipus de gamepad\/USB i altres opcions</string>
     <string name="prefGamePadTypeTitle">Tipus de gamepad\/USB</string>

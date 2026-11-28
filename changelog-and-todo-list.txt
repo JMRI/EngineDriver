@@ -9,12 +9,15 @@
       * New keyboard command to specify the current throttle 'j'
       * Added preference for the volume button presses to play sounds at maximum and zero speed
       * For volume control and keyboard encoder commands, added a dead zone preference
+      * Added option to hide the slider on the second and subsequent throttles (for controlling functions on trailing locos in a consist/MU)
 * Bug Fixes
       * WiThrottle: speed and direction were not re-read from the server when the throttle screen opened, so changes made elsewhere were not shown until the next heartbeat.
       * ESU MC II, semi-realistic layout: a speed report for one throttle could move the slider, target speed and knob of the throttle with the knob.
       * DCC-EX over UDP: one response that could not be processed stopped all later responses. Also, the second of two commands in one packet was lost.
       * Phones set to Turkish or Azerbaijani: function labels, consist function following and some name checks did not match (e.g. 'Light' became 'LİGHT').
       * Bug fix for the 'return' from the consist edit page
+      * Bug fix for when using functions on trailing locos in a consist that is on another throttle.
+      * Bug Fix - unreported bug in 'Complex' and 'Special' 'Consist Follow Functions' feature that would prevent them from ever working.
 * Other
       * DCC-EX: each loco broadcast now updates only the functions that changed, rather than all 32, and long lists (roster, turnouts) are split much faster.
       * added 'NUCLEO' to the DCC-EX server types that show the 'Web' menu option
@@ -1220,8 +1223,9 @@
  *   TODO: Continue converting the three old style themes/styles to the reusable format.
  *   TODO: Move most, if not all, toasts to the custom toast. Especially the longer ones.  This is largely done now.
  *   TODO: BUG. The app icon action does not work, as probably expected, in the secondary screens.
+ *   TODO: Separate/isolate the throttle speeds from the slider positions. This will be a major piece of work.
  * intro
- *   TODO: If saved preferences found, prompt for import and shortcircuit intro. Unless this is a reload, this is unlikely as the folder is not created till the app runs the first time, so you can't pre load the saved preferences in the folder.
+ *   TODO: If saved preferences found, prompt for import and short circuit the intro. Unless this is a reload, this is unlikely as the folder is not created till the app runs the first time, so you can't pre load the saved preferences in the folder.
  * web
  *   TODO: allow user to specify initial zoom-level of each web view
  *   TODO: allow zoom out more than the page width. ??? Not sure what this means.
@@ -1296,9 +1300,10 @@
  *   TODO: add swipe action or other action to change the lights and remove the Consist Lights edit page entirely
  *   TODO: let user explicitly choose the loco to pull function labels from
  * DCC-EX screen
- *   TODO: look at adding the DCC-EX screen to the lefr/right swipe.
+ *   TODO: look at adding the DCC-EX screen to the left/right swipe.
  *   TODO: the number of tracks/outputs is not refreshed when the app is closed, opened again, and connected to a CS that has a different number of outputs
  * preferences:
+ *   TODO: reload the throttle screen if the number of speed steps is changed.
  *   TODO: work out why reusable_toolbar_button_cv19_consist_states and reusable_toolbar_button_dccex_consist_states cause crashes in older version of Android. And remove the workaround currently in place
  * children's timer:
  *   TODO: Alternate version.  Allow the selection of locos, but only from a filtered roster.  Unlimited time. Routes and Points would be available.

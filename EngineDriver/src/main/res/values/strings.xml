@@ -263,6 +263,9 @@
     <string name="prefHideSliderAndSpeedButtonsSummary">Show neither speed slider nor speed buttons.
         \nNote: Overrides the \'Hide Slider\', \'Slider Height\' and \'Display Speed buttons\' options.</string>
 
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesTitle">Hide Slider AND Speed Buttons on Subsequent Throttles?</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesSummary">Only show function buttons second and subsequent throttles.          Not supported on all throttle layouts. For Consists/MUs only.</string>
+
     <string name="prefDirChangeWhileMovingTitle">Direction change while moving?</string>
     <string name="prefDirChangeWhileMovingSummary">Allow direction changes when moving</string>
     <string name="prefStopOnDirectionChangeTitle">Stop on direction change?</string>

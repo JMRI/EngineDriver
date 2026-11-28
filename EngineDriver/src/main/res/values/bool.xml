@@ -35,6 +35,7 @@
     <bool name="prefDisplaySpeedArrows">false</bool>
     <bool name="prefHideSliderDefaultValue">false</bool>
     <bool name="prefHideSliderAndSpeedButtonsDefaultValue">false</bool>
+    <bool name="prefHideSliderAndButtonsOnSubsequentThrottlesDefaultValue">false</bool>
     <bool name="prefSwipeThroughTurnoutsDefaultValue">true</bool>
     <bool name="prefSwipeThroughRoutesDefaultValue">false</bool>
     <bool name="prefSwipeThroughWebDefaultValue">false</bool>

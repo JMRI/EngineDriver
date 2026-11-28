@@ -31,6 +31,8 @@
 
     <string name="prefIncreaseSliderHeightSummary" tools:ignore="Typos">Verwende grössere Geschwindigkeitsschieber oder -knöpfe für Fahrregler.</string>
 
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesTitle">Schieberegler UND Geschwindigkeitsknöpfe bei nachfolgenden Gashebeln ausblenden?</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesSummary">Nur die Funktionstasten der zweiten und nachfolgenden Schubregler werden angezeigt.\n\nNicht bei allen Schubregler-Layouts unterstützt. Nur für Zugverbände/Mehrfachzüge.</string>
     <string name="prefIncreaseWebViewSizeTitle">Vergrössere Web Ansicht?</string>
     <string name="prefIncreaseWebViewSizeSummary">Vergrössere Web Ansicht auf 60\% für kleine Bildschirme.</string>
 
