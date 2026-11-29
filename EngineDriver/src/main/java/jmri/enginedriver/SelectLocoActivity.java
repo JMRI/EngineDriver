@@ -1888,6 +1888,9 @@ public class SelectLocoActivity extends AppCompatActivity {
         button = findViewById(R.id.idngo_button);
         button.setOnClickListener(new IdngoButtonListener());
 
+        Button closeButton = findViewById(R.id.select_loco_button_close);
+        closeButton.setOnClickListener(new close_button_listener(this));
+
         filterRosterText = findViewById(R.id.filter_roster_text);
         filterRosterText.setText(prefRosterFilter);
         filterRosterText.addTextChangedListener(new TextWatcher() {
@@ -3062,6 +3065,19 @@ public class SelectLocoActivity extends AppCompatActivity {
         }
         @Override
         public void onNothingSelected(AdapterView<?> parent) {
+        }
+    }
+
+    public class close_button_listener implements View.OnClickListener {
+        Activity _selectLocoActivity;
+
+        close_button_listener(Activity selectLocoActivity) {
+            _selectLocoActivity = selectLocoActivity;
+        }
+
+        public void onClick(View v) {
+            mainapp.buttonVibration();
+            endThisActivity();
         }
     }
 

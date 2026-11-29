@@ -405,10 +405,8 @@ public class ImportExportPreferences {
             if (!res) {
                 Bundle bundle = new Bundle();
                 if (srcExists) {
-//                    mainapp.safeToast(context.getResources().getString(R.string.toastImportExportImportFailed, exportedPreferencesFileName), Toast.LENGTH_LONG);
                     bundle.putString(alert_bundle_tag_type.MESSAGE, context.getResources().getString(R.string.toastImportExportImportFailed, exportedPreferencesFileName));
                 } else {
-//                    mainapp.safeToast(context.getResources().getString(R.string.toastImportExportServerImportFailed, exportedPreferencesFileName), Toast.LENGTH_LONG);
                     bundle.putString(alert_bundle_tag_type.MESSAGE, context.getResources().getString(R.string.toastImportExportServerImportFailed, exportedPreferencesFileName));
                 }
                 bundle.putInt(alert_bundle_tag_type.DURATION, LENGTH_LONG);

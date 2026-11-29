@@ -21,8 +21,9 @@
 * Other
       * DCC-EX: each loco broadcast now updates only the functions that changed, rather than all 32, and long lists (roster, turnouts) are split much faster.
       * added 'NUCLEO' to the DCC-EX server types that show the 'Web' menu option
-      * Initial support for the alps M30
+      * Specific support for the alps M30
       * Added a close button to the Preferences Screen
+      * Added a close button to the select loco screen
       * Small tweak to the way TTS loads
       * Add key click to volume button presses
       * Improvements to keyboard speed control for encoders, including acceleration for the 'num /' and 'nem *' commands
@@ -48,7 +49,7 @@
       * Disable the background warning when using the image picker to choose a background image.
       * Disable the DCC-EX custom Turnout/Point label preferences if the prefTurnoutsShowThrowCloseButtons preference is enabled.
       * Upgrade gradle to 9.7.0.
-        Had to suppress an evironment variable ANDROID_PREFS_ROOT
+        Had to suppress an environment variable ANDROID_PREFS_ROOT
         (fatal conflict between ANDROID_PREFS_ROOT and ANDROID_USER_HOME.)
       * Some linting.
       * Google Translations.
@@ -62,7 +63,7 @@
       * Intermediate updating of the fastclock if not received every minute.
 **Version 2.44.234
 * New Features
-      * mDNS is now far more agressive in trying to find servers.
+      * mDNS is now far more aggressive in trying to find servers.
       * Disable the DCC-EX Id-n-Go and service mode programming if no PROG track.
 * Bug Fixes
       * AI fix for the mDNS not working on 'some' older version of Android. Now tries four different ways to start the service. Including NSD in parallel on older versions, or if mDNS fails.
@@ -1276,6 +1277,7 @@
  *   TODO: work out how to fully support the gamepads on the Turnouts and Routes pages.  Android reports a different id for the device.
  *   TODO: add the ability to support custom gamepad configs
  *   TODO: add the ability for the keyboard type to send custom commands.  e.g. everything between quotes(") is sent to the CS unaltered.
+ *   TODO: the keyboard commands for sending the next command to a specific throttle assume that first throttle has a loco on it.  Change this behaviour so the it always sends to the specific throttle, even if no loco on any give throttle.
  * In Phone Loco Sounds (throttle):
  *   TODO: move code to a separate class. This is now partly done, but the variables are still in t_a
  *   TODO: custom sound profiles to be able to specify/override the momentum delay
