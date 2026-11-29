@@ -611,6 +611,9 @@ public class comm_thread extends Thread {
     protected void stoppingConnection() {
         threaded_application.logging(activityName + ": stoppingConnection(): ");
         heart.stopHeartbeat();
+        if (socketWiT != null) {
+            socketWiT.stopReconnecting();   // the connection is being closed on purpose, so losing it is expected
+        }
         if (phone != null) {
             phone.disable();
             phone = null;
