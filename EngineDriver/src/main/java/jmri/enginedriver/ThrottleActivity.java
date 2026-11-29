@@ -2009,6 +2009,7 @@ public class ThrottleActivity extends AppCompatActivity implements
     }
 
     protected void removeLoco(int whichThrottle) {
+        mainapp.consists[whichThrottle].release();
         disableButtons(whichThrottle);         // direction and slider
         set_function_labels_and_listeners_for_view(whichThrottle);
         setLabels();

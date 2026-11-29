@@ -42,6 +42,7 @@
       * 28 step (and likely 8 and 14 step) would not always set zero speed when using the seekbar.
       * Download Roster would crash the app. Modified the code to be more select about how it loads.
       * Power button on the power screen not updating. Bug was for WiThrottle only.
+      * If the WiThrottle server is stopped it drops the locos from the throttles. This left ghost locos on the ED throttles.
 * Other
       * Disable the DCC-EX 'Set' button if no valid DC address entered. (for DC/DCX tracks)
       * Added Hint for the DC Address on the DCC-EX Track Manager page.

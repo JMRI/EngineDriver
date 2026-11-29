@@ -101,7 +101,7 @@ public class ResponseProcessorWiThrottle {
                     }
 
                 } else if (com2 == '-') { //"MS-L6318<;>"  loco removed from throttle
-                    mainapp.consists[whichThrottle].remove(addr);
+//                    mainapp.consists[whichThrottle].remove(addr);
                     threaded_application.logging(activityName + ": processWifiResponse(): loco " + addr + " dropped from " + mainapp.throttleIntToString(whichThrottle));
 
                     Bundle bundle = new Bundle();
