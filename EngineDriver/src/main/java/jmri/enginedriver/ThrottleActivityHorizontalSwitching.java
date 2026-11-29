@@ -349,26 +349,17 @@ public class ThrottleActivityHorizontalSwitching extends ThrottleActivity {
             //set margins of slider areas
             int sliderMargin = threaded_application.getIntPrefValue(prefs, "prefLeftSliderMargin", getApplicationContext().getResources().getString(R.string.prefSliderLeftMarginDefaultValue));
 
-            //show speed buttons based on pref
-            llSetSpeeds[throttleIndex].setVisibility(View.VISIBLE); //always show as a default
+            //show sliders and speed buttons based on prefs
+            int thisSubsequentSlidersAndSpeedButtonsVisible = ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE)) ? View.GONE : View.VISIBLE;
+            llSetSpeeds[throttleIndex].setVisibility(thisSubsequentSlidersAndSpeedButtonsVisible);
+            bStops[throttleIndex].setVisibility(thisSubsequentSlidersAndSpeedButtonsVisible);
 
-            hsbSwitchingSpeeds[throttleIndex].setVisibility(View.VISIBLE);  //always show slider if buttons not shown
-            if (prefs.getBoolean("prefDisplaySpeedButtons", false)) {
-                bLeftSpeeds[throttleIndex].setVisibility(View.VISIBLE);
-                bRightSpeeds[throttleIndex].setVisibility(View.VISIBLE);
-                bLeftSpeeds[throttleIndex].setText(speedButtonLeftText);
-                bRightSpeeds[throttleIndex].setText(speedButtonRightText);
-                //if buttons enabled, hide the slider if requested
-                if (prefs.getBoolean("prefHideSlider", false)) {
-                    hsbSwitchingSpeeds[throttleIndex].setVisibility(View.GONE);
-                    bLeftSpeeds[throttleIndex].setText(speedButtonDownText);
-                    bRightSpeeds[throttleIndex].setText(speedButtonUpText);
-                }
-            } else {  //hide speed buttons based on pref
-                bLeftSpeeds[throttleIndex].setVisibility(View.GONE);
-                bRightSpeeds[throttleIndex].setVisibility(View.GONE);
-//                sliderMargin += 30;  //a little extra margin previously in button
-            }
+            hsbSwitchingSpeeds[throttleIndex].setVisibility(sliderVisible);
+            bLeftSpeeds[throttleIndex].setVisibility(speedButtonsVisible);
+            bRightSpeeds[throttleIndex].setVisibility(speedButtonsVisible);
+            bLeftSpeeds[throttleIndex].setText(speedButtonLeftText);
+            bRightSpeeds[throttleIndex].setText(speedButtonRightText);
+
             if (prefs.getBoolean("prefHideSliderAndSpeedButtons", getResources().getBoolean(R.bool.prefHideSliderAndSpeedButtonsDefaultValue))) {
                 llSetSpeeds[throttleIndex].setVisibility(View.GONE);
             }

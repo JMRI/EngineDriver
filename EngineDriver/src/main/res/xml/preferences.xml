@@ -367,6 +367,13 @@
                     android:title="@string/prefHideSliderAndSpeedButtonsTitle" />
 
                 <SwitchPreferenceCompat
+                    android:defaultValue="@bool/prefHideSliderAndButtonsOnSubsequentThrottlesDefaultValue"
+                    android:key="prefHideSliderAndButtonsOnSubsequentThrottles"
+                    android:layout="@layout/preference_item_switch_no_icon"
+                    android:summary="@string/prefHideSliderAndButtonsOnSubsequentThrottlesSummary"
+                    android:title="@string/prefHideSliderAndButtonsOnSubsequentThrottlesTitle" />
+
+                <SwitchPreferenceCompat
                     android:defaultValue="@bool/prefTickMarksOnSlidersDefaultValue"
                     android:key="prefTickMarksOnSliders"
                     android:layout="@layout/preference_item_switch_no_icon"

@@ -261,6 +261,10 @@ public class ThrottleActivity extends AppCompatActivity implements
     protected VerticalSeekBar[] vsbSwitchingSpeeds;
     protected HorizontalSeekBar[] hsbSwitchingSpeeds;
 
+    protected int sliderVisible = View.VISIBLE;
+    protected int subsequentSlidersAndSpeedButtonsVisible = View.VISIBLE;
+    protected int speedButtonsVisible = View.GONE;
+
     // Semi-realistic Throttle
     protected VerticalSeekBar[] vsbSemiRealisticThrottles;
     protected VerticalSeekBar[] vsbBrakes;
@@ -389,6 +393,8 @@ public class ThrottleActivity extends AppCompatActivity implements
     protected String speedButtonDownText;
 
     protected boolean prefHideSlider = false;
+    protected boolean prefDisplaySpeedButtons = false;
+    protected boolean prefHideSliderAndButtonsOnSubsequentThrottles = false;
 
     protected boolean prefLimitSpeedButton = false;
     protected boolean prefPauseSpeedButton = false;
@@ -915,6 +921,8 @@ public class ThrottleActivity extends AppCompatActivity implements
                         int whichThrottle = bundle.getInt(alert_bundle_tag_type.THROTTLE);
                         int speedWiT = bundle.getInt(alert_bundle_tag_type.SPEED);
                         speedUpdateWiT(whichThrottle, speedWiT); // update speed slider and indicator
+                        // update all the direction indicators
+                        showDirectionIndications();
                     }
                     break;
                 }
@@ -980,10 +988,10 @@ public class ThrottleActivity extends AppCompatActivity implements
                         int action = bundle.getInt(alert_bundle_tag_type.FUNCTION_ACTION);
 
                         Consist con = mainapp.consists[whichThrottle];
-                        if ((mainapp.prefConsistFollowRuleStyle.equals(consist_function_rule_style_type.ORIGINAL))
-                                || (addr.equals(con.getLeadAddr()))) { //if using the 'complex' follow function rules, only send it to the lead loco
-                            set_function_state(whichThrottle, function);
-                        }
+                        if (!addr.equals(con.getLeadAddr())) // if it is not the lead loco, ignore it
+                            break;
+
+                          set_function_state(whichThrottle, function);
 
                         //ipls equivalents
                         if (((function >= 1) && function <= 2)
@@ -1756,6 +1764,12 @@ public class ThrottleActivity extends AppCompatActivity implements
         prefSelectiveLeadSoundF2 = prefs.getBoolean("prefSelectiveLeadSoundF2", getResources().getBoolean(R.bool.prefSelectiveLeadSoundF2DefaultValue));
 
         prefHideSlider = prefs.getBoolean("prefHideSlider", getResources().getBoolean(R.bool.prefHideSliderDefaultValue));
+
+        prefDisplaySpeedButtons = prefs.getBoolean("prefDisplaySpeedButtons", false);
+        sliderVisible = (!prefHideSlider) ? View.VISIBLE : View.GONE;
+        prefHideSliderAndButtonsOnSubsequentThrottles = prefs.getBoolean("prefHideSliderAndButtonsOnSubsequentThrottles", false);
+        subsequentSlidersAndSpeedButtonsVisible = (!prefs.getBoolean("prefHideSliderAndButtonsOnSubsequentThrottles", false)) ? View.VISIBLE : View.GONE;
+        speedButtonsVisible = prefs.getBoolean("prefDisplaySpeedButtons", false) ? View.VISIBLE : View.GONE;
 
         prefLimitSpeedButton = prefs.getBoolean("prefLimitSpeedButton", getResources().getBoolean(R.bool.prefLimitSpeedButtonDefaultValue));
         prefLimitSpeedPercent = Integer.parseInt(prefs.getString("prefLimitSpeedPercent", getResources().getString(R.string.prefLimitSpeedPercentDefaultValue)));
@@ -2731,6 +2745,13 @@ public class ThrottleActivity extends AppCompatActivity implements
             }
         }
 
+        // override if needed
+        if ((whichThrottle > 0) && (prefHideSliderAndButtonsOnSubsequentThrottles)) {
+            bStops[whichThrottle].setEnabled(false);
+            bForwards[whichThrottle].setEnabled(false);
+            bReverses[whichThrottle].setEnabled(false);
+        }
+
     }
 
     // indicate requested direction using the button typeface
@@ -3133,6 +3154,24 @@ public class ThrottleActivity extends AppCompatActivity implements
         if (!forceDisable) { // avoid index crash, but may simply push to next line
             newEnabledState = mainapp.consists[whichThrottle].isActive(); // set false if lead loco is not assigned
         }
+
+        // items NOT impacted by  prefHideSliderAndButtonsOnSubsequentThrottles
+        enableDisableButtonsForView(functionButtonViewGroups[whichThrottle], newEnabledState);
+        soundsShowHideDeviceSoundsButton(whichThrottle);
+        showHideSpeedLimitAndPauseButtons(whichThrottle);
+        if (!newEnabledState) {
+            sbs[whichThrottle].setProgress(0); // set slider to 0 if disabled
+            if(ipls!=null) ipls.doLocoSound(whichThrottle, getSpeedFromCurrentSliderPosition(whichThrottle, false), dirs[whichThrottle], mainapp.soundsIsMuted[whichThrottle]);
+        }
+        sbs[whichThrottle].setEnabled(newEnabledState);
+
+        soundsEnableDisableDeviceSoundsButton(whichThrottle, newEnabledState);
+
+        if ( (whichThrottle > 0) && (prefHideSliderAndButtonsOnSubsequentThrottles) ) {
+            newEnabledState = false;
+        }
+
+        // items impacted by  prefHideSliderAndButtonsOnSubsequentThrottles
         bForwards[whichThrottle].setEnabled(newEnabledState);
         bStops[whichThrottle].setEnabled(newEnabledState);
         if ((bPauses != null) && (bPauses[whichThrottle] != null)) {
@@ -3148,21 +3187,11 @@ public class ThrottleActivity extends AppCompatActivity implements
         tvSpeedValues[whichThrottle].setEnabled(newEnabledState);
         bLeftSpeeds[whichThrottle].setEnabled(newEnabledState);
         bRightSpeeds[whichThrottle].setEnabled(newEnabledState);
-        enableDisableButtonsForView(functionButtonViewGroups[whichThrottle], newEnabledState);
-        soundsShowHideDeviceSoundsButton(whichThrottle);
-        showHideSpeedLimitAndPauseButtons(whichThrottle);
-        if (!newEnabledState) {
-            sbs[whichThrottle].setProgress(0); // set slider to 0 if disabled
-            if(ipls!=null) ipls.doLocoSound(whichThrottle, getSpeedFromCurrentSliderPosition(whichThrottle, false), dirs[whichThrottle], mainapp.soundsIsMuted[whichThrottle]);
-        }
-        sbs[whichThrottle].setEnabled(newEnabledState);
 
         if (bLimitSpeeds[whichThrottle] != null)
             bLimitSpeeds[whichThrottle].setEnabled(newEnabledState);
         if (bPauseSpeeds[whichThrottle] != null)
             bPauseSpeeds[whichThrottle].setEnabled(newEnabledState);
-
-        soundsEnableDisableDeviceSoundsButton(whichThrottle, newEnabledState);
 
     } // end of enableDisableButtons
 

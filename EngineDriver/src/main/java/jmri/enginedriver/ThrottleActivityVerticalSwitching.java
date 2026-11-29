@@ -350,20 +350,14 @@ public class ThrottleActivityVerticalSwitching extends ThrottleActivity {
 
         for (int throttleIndex = 0; throttleIndex < mainapp.maxThrottlesCurrentScreen; throttleIndex++) {
 
-            //show speed buttons based on pref
-            vsbSpeeds[throttleIndex].setVisibility(View.VISIBLE); //always show as a default
-            if (prefs.getBoolean("prefHideSlider", getResources().getBoolean(R.bool.prefHideSliderDefaultValue))) {
-                vsbSpeeds[throttleIndex].setVisibility(View.GONE);
-            }
-
             vsbSpeeds[throttleIndex].setVisibility(View.GONE); //always hide the real slider
-//            vsbSpeeds[throttleIndex].setVisibility(View.VISIBLE);
+            vsbSwitchingSpeeds[throttleIndex].setVisibility(sliderVisible);
 
-            vsbSwitchingSpeeds[throttleIndex].setVisibility(View.VISIBLE); //always show as a default
-            if (prefs.getBoolean("prefHideSlider", getResources().getBoolean(R.bool.prefHideSliderDefaultValue))) {
-                vsbSwitchingSpeeds[throttleIndex].setVisibility(View.GONE);
-            }
+            //show sliders and speed buttons based on prefs
+            int thisSlidersVisible = ( (prefHideSlider) || ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE))) ? View.GONE : View.VISIBLE;
 
+            bStops[throttleIndex].setVisibility(thisSlidersVisible);
+            vsbSwitchingSpeeds[throttleIndex].setVisibility(thisSlidersVisible);
         }
 
         // update the direction indicators
@@ -430,7 +424,7 @@ public class ThrottleActivityVerticalSwitching extends ThrottleActivity {
         stopButtonParams.bottomMargin = prefVerticalStopButtonMargin;
         stopButtonParams.height = speedButtonHeight;
 
-        if (prefs.getBoolean("prefHideSlider", getResources().getBoolean(R.bool.prefHideSliderDefaultValue))) {
+        if (prefHideSlider) {
 //            speedButtonHeight = (int) ((screenHeight - (200 * denScale)) / 2);
             speedButtonHeight = (int) ((screenHeight
                     - stopButtonParams.topMargin
@@ -440,19 +434,19 @@ public class ThrottleActivityVerticalSwitching extends ThrottleActivity {
 
         for (int throttleIndex = 0; throttleIndex < mainapp.maxThrottlesCurrentScreen; throttleIndex++) {
             //show speed buttons based on pref
-            if (prefs.getBoolean("prefDisplaySpeedButtons", false)) {
-                bLeftSpeeds[throttleIndex].setVisibility(View.VISIBLE);
-                bRightSpeeds[throttleIndex].setVisibility(View.VISIBLE);
 
+            int thisSpeedButtonsVisible = ( (!prefDisplaySpeedButtons) || ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE))) ? View.GONE : View.VISIBLE;
+
+            bLeftSpeeds[throttleIndex].setVisibility(thisSpeedButtonsVisible);
+            bRightSpeeds[throttleIndex].setVisibility(thisSpeedButtonsVisible);
+
+            if (prefDisplaySpeedButtons) {
                 bLeftSpeeds[throttleIndex].getLayoutParams().width = LinearLayout.LayoutParams.MATCH_PARENT;
                 bLeftSpeeds[throttleIndex].getLayoutParams().height = speedButtonHeight;
                 bLeftSpeeds[throttleIndex].requestLayout();
                 bRightSpeeds[throttleIndex].getLayoutParams().width = LinearLayout.LayoutParams.MATCH_PARENT;
                 bRightSpeeds[throttleIndex].getLayoutParams().height = speedButtonHeight;
                 bRightSpeeds[throttleIndex].requestLayout();
-            } else {
-                bLeftSpeeds[throttleIndex].setVisibility(View.GONE);
-                bRightSpeeds[throttleIndex].setVisibility(View.GONE);
             }
 
             bStops[throttleIndex].setLayoutParams(stopButtonParams);

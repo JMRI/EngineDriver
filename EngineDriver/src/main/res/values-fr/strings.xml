@@ -171,6 +171,8 @@
     <string name="prefHideSliderSummary">Ne pas afficher de curseur, utiliser des touches à la place</string>
     <string name="prefHideSliderAndSpeedButtonsTitle">Cacher Curseur ET touches de vitesse?</string>
     <string name="prefHideSliderAndSpeedButtonsSummary">Ne pas afficher le curseur ni les touches de vitesse\nNote: Ignorer les options \'Cacher curseur\', \'Hauteur curseur\' et  \'Afficher touches de vitesse\'.</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesTitle">Masquer le curseur ET les boutons de vitesse lors des accélérations suivantes ?</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesSummary">Afficher uniquement les boutons de fonction des manettes des gaz suivantes.\n\nNon compatible avec toutes les configurations de manettes. Uniquement pour les groupes/unités de contrôle.</string>
     <string name="prefDirChangeWhileMovingTitle">Changement de sens en marche ?</string>
     <string name="prefDirChangeWhileMovingSummary">Autoriser les changements de sens si lok en marche</string>
     <string name="prefStopOnDirectionChangeTitle">Arrêt si changement de sens ?</string>
@@ -198,6 +200,8 @@
     <string name="prefGamePadSpeedChangeAccelerationPeriodSummary">Pour claviers uniquement. Commandes « Num * » et « Num / » uniquement. Délai (en millisecondes) pour détecter une pression rapide sur la touche de volume.</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumTitle">Accélération maximale du changement de vitesse du clavier</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumSummary">Pour claviers uniquement. Commandes « Num * » et « Num / » uniquement. Multiplicateur de vitesse si le bouton de volume est enfoncé rapidement. Particulièrement utile pour un encodeur rotatif.</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeTitle">Zone morte du clavier</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeSummary">Pour les claviers avec configuration de manette des gaz commutable uniquement. Commandes « Num * » et « Num / » uniquement. Nombre de crans proches de zéro qui ne modifient pas la vitesse.</string>
     <string name="prefGamePadTitle">Préférences Gamepad\/USB</string>
     <string name="prefGamePadSummary">Choix du type de Gamepad\/USB et autres options</string>
     <string name="prefGamePadTypeTitle">Type de Gamepad\/USB</string>

@@ -170,6 +170,8 @@
     <string name="prefHideSliderSummary">No muestres el deslizador de velocidad, utiliza las teclas de velocidad</string>
     <string name="prefHideSliderAndSpeedButtonsTitle">¿Esconde deslizador y teclas de velocidad?</string>
     <string name="prefHideSliderAndSpeedButtonsSummary">No muestra ni la tecla deslizante de la velocidad ni la velocidad.\nNota: Ignora las opciones \'Esconde deslizador\', \'Altura deslizador\' y \'Mostrar teclas de velocidad\'</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesTitle">¿Ocultar los botones deslizantes y de velocidad en los aceleradores subsiguientes?</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesSummary">Solo se muestran los botones de función del segundo acelerador y los subsiguientes.\n\n\\nNo compatible con todas las configuraciones de aceleradores. Solo para trenes de maniobras/unidades múltiples.</string>
     <string name="prefDirChangeWhileMovingTitle">¿Cambiar dirección mientras circulas?</string>
     <string name="prefDirChangeWhileMovingSummary">Permite cambio de dirección mientras circulas</string>
     <string name="prefStopOnDirectionChangeTitle">¿Detener al cambiar de dirección?</string>
@@ -197,6 +199,8 @@
     <string name="prefGamePadSpeedChangeAccelerationPeriodSummary">Solo para teclados. Solo comandos \'Num *\' y \'Num /\'. Periodo para detectar si se presiona rápidamente el botón de volumen (en milisegundos).</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumTitle">Aceleración del cambio de velocidad máxima del teclado</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumSummary">Solo para teclados. Solo comandos \'Num *\' y \'Num /\'. Multiplicador de velocidad si se presiona rápidamente el botón de volumen. Muy útil para un codificador rotatorio.</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeTitle">Zona muerta del teclado</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeSummary">Solo para teclados con distribución de acelerador variable. Solo comandos \'Num *\' y \'Num /\'. El número de pasos cercanos a cero que no modificarán la velocidad.</string>
     <string name="prefGamePadTitle">Preferencias de gamepad</string>
     <string name="prefGamePadSummary">Escoge tipo de gamepad y otras opciones</string>
     <string name="prefGamePadTypeTitle">Tipo de gamepad</string>

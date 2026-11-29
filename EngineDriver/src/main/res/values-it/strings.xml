@@ -184,6 +184,8 @@
     <string name="prefHideSliderSummary">Non mostrare acceleratore, usare pulsanti velocità al suo posto.</string>
     <string name="prefHideSliderAndSpeedButtonsTitle">Nasc. Accel. E Pulsanti Velocità?</string>
     <string name="prefHideSliderAndSpeedButtonsSummary">Non mostrare nè acceleratore nè Pulsanti di velocità.\nNota: Ignora le ozioni  \'Nascondi Acceleratore\', \'Altezza Acceleratore\' e \'Mostrare Pulsanti velocità\' .</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesTitle">Nascondere i pulsanti del cursore e della velocità sui successivi acceleratori?</string>
+    <string name="prefHideSliderAndButtonsOnSubsequentThrottlesSummary">Mostra solo i pulsanti funzione della seconda manetta e delle successive.\n\nNon supportato su tutte le configurazioni delle manette. Solo per Consistenze/MU.</string>
     <string name="prefDirChangeWhileMovingTitle">Inversione dir. in movimento?</string>
     <string name="prefDirChangeWhileMovingSummary">Permettere inversione di direzione in movimento.</string>
     <string name="prefStopOnDirectionChangeTitle">Stop per inversione di direzione?</string>
@@ -211,6 +213,8 @@
     <string name="prefGamePadSpeedChangeAccelerationPeriodSummary">Solo per tastiere. Solo comandi \'Num *\' e \'Num /\'. Periodo di tempo per riconoscere se il tasto del volume viene premuto rapidamente (in millisecondi)</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumTitle">Accelerazione di variazione della velocità massima della tastiera</string>
     <string name="prefGamePadSpeedChangeAccelerationMaximumSummary">Solo per tastiere. Solo comandi \'Num *\' e \'Num /\'. Moltiplicatore Speed ​​Step se il pulsante del volume viene premuto rapidamente. Particolarmente utile per un encoder rotativo.</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeTitle">Zona morta della tastiera</string>
+    <string name="prefGamePadSpeedChangeDeadZoneSizeSummary">Solo per tastiere con layout dell\'acceleratore commutabile. Solo comandi \'Num *\' e \'Num /\'. Il numero di passi vicino a zero che non modificano la velocità.</string>
     <string name="prefGamePadTitle">Preferenze Gamepad\/USB</string>
     <string name="prefGamePadSummary">Scelta del tipo de Gamepad\/USB e altre opzioni</string>
     <string name="prefGamePadTypeTitle">Tipo di Gamepad\/USB</string>
