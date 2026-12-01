@@ -140,7 +140,6 @@ public class ReconnectActivity extends AppCompatActivity {
             TextView tv = findViewById(R.id.reconnect_help);
             tv.setText(getString(R.string.reconnect_success));
             if (mainapp.activityBundleMessageHandlers[activity_id_type.RECONNECT_STATUS] != null) {
-                mainapp.alertCommHandlerWithBundle(message_type.SEND_HEARTBEAT_START);
                 mainapp.activityBundleMessageHandlers[activity_id_type.RECONNECT_STATUS].postDelayed(delayCloseScreen, 500L);
             } else {
                 threaded_application.logging(activityName + ": reconnected(): handler already null");
@@ -254,6 +253,12 @@ public class ReconnectActivity extends AppCompatActivity {
         }
         mainapp.setActivityOrientation(this);  //set screen orientation based on prefs
         this.backOk = true;
+
+        // The connection may have been re-established before this screen was ready to be told,
+        // in which case the message saying so has gone and only this check will close the screen.
+        if (mainapp.isConnectionUp()) {
+            reconnected();
+        }
     }
 
     /**

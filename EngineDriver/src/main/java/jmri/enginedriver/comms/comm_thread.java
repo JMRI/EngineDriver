@@ -608,6 +608,15 @@ public class comm_thread extends Thread {
 
     }
 
+    // Whether the connection to the server is up now. For a screen that opens after the connection changed,
+    // and so may have missed the message saying so.
+    public static boolean isConnectionUp() {
+        if (mainapp.connectionType == connection_type.TCP) {
+            return (socketWiT != null) && socketWiT.SocketGood();
+        }
+        return (socketUdp != null) && socketUdp.SocketGood();
+    }
+
     protected void stoppingConnection() {
         threaded_application.logging(activityName + ": stoppingConnection(): ");
         heart.stopHeartbeat();
