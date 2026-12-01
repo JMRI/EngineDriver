@@ -834,6 +834,7 @@ public class comm_handler extends Handler {
             if (!mainapp.doFinish) {
                commThread.sendThrottleName();
                commThread.sendReacquireAllConsists();
+               commThread.sendHeartbeatStart();     // the new connection needs its own '*+', if the server uses a heartbeat
                mainapp.alertActivitiesWithBundle(message_type.WIT_CON_RECONNECT);
             }
             break;

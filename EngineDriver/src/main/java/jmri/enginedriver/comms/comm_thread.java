@@ -608,9 +608,21 @@ public class comm_thread extends Thread {
 
     }
 
+    // Whether the connection to the server is up now. For a screen that opens after the connection changed,
+    // and so may have missed the message saying so.
+    public static boolean isConnectionUp() {
+        if (mainapp.connectionType == connection_type.TCP) {
+            return (socketWiT != null) && socketWiT.SocketGood();
+        }
+        return (socketUdp != null) && socketUdp.SocketGood();
+    }
+
     protected void stoppingConnection() {
         threaded_application.logging(activityName + ": stoppingConnection(): ");
         heart.stopHeartbeat();
+        if (socketWiT != null) {
+            socketWiT.stopReconnecting();   // the connection is being closed on purpose, so losing it is expected
+        }
         if (phone != null) {
             phone.disable();
             phone = null;
@@ -1159,6 +1171,9 @@ public class comm_thread extends Thread {
             mainapp.commBundleMessageHandler.removeCallbacks(outboundHeartbeatTimer);           //remove any pending requests
             mainapp.commBundleMessageHandler.removeCallbacks(inboundHeartbeatTimer);
             heartbeatIntervalSetpoint = 0;
+            heartbeatOutboundInterval = 0;     // the next server sets its own, if it wants a heartbeat
+            heartbeatInboundInterval = 0;
+            heartbeatSent = false;
             threaded_application.logging(activityName + ": stopHeartbeat(): heartbeat stopped.");
         }
 

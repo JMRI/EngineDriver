@@ -120,7 +120,14 @@ public class SendProcessorWiThrottle {
             comm_thread.wifiSend("Q");
     }
 
+    // Ask the server to watch for this throttle's heartbeat ('*+').
+    // Only when the server has asked for one ('*N'): otherwise nothing keeps the connection alive, and JMRI,
+    // watching with its default interval, stops the throttles and closes the connection about a minute later.
     public static void sendHeartbeatStart() {
+        if (comm_thread.heart.getInboundInterval() <= 0) {
+            threaded_application.logging(activityName + ": sendHeartbeatStart(): server heartbeat off, '*+' not sent");
+            return;
+        }
         if (comm_thread.socketWiT != null && comm_thread.socketWiT.SocketGood())
             comm_thread.heart.setHeartbeatSent(true);
         comm_thread.wifiSend("*+");
