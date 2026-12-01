@@ -1162,6 +1162,9 @@ public class comm_thread extends Thread {
             mainapp.commBundleMessageHandler.removeCallbacks(outboundHeartbeatTimer);           //remove any pending requests
             mainapp.commBundleMessageHandler.removeCallbacks(inboundHeartbeatTimer);
             heartbeatIntervalSetpoint = 0;
+            heartbeatOutboundInterval = 0;     // the next server sets its own, if it wants a heartbeat
+            heartbeatInboundInterval = 0;
+            heartbeatSent = false;
             threaded_application.logging(activityName + ": stopHeartbeat(): heartbeat stopped.");
         }
 
