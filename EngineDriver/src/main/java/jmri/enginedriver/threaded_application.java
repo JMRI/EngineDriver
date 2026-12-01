@@ -1079,6 +1079,10 @@ public class threaded_application extends Application {
         return doFinish;
     }
 
+    public boolean isConnectionUp() {
+        return comm_thread.isConnectionUp();
+    }
+
     public void cancelForcingFinish() {
         doFinish = false;
     }

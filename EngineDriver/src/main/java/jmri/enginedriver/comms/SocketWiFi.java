@@ -66,6 +66,9 @@ class SocketWiFi {
     private int connectTimeoutMs = 3000; //connection timeout in milliseconds
     private int socketTimeoutMs = 500; //socket timeout in milliseconds
     private static final int READER_EXIT_ALLOWANCE_MS = 500;   // extra time allowed for the reader thread to finish on shutdown
+    private static final long RECONNECT_RETRY_INTERVAL_MS = 500L;  // time between attempts to re-establish a lost connection
+    private volatile boolean reconnectAllowed = true;   // false once the connection is being closed on purpose
+    private final Runnable reconnectRetry = this::retryReconnect;  // re-establishes a lost connection, on the comm thread
 
     /** @noinspection FieldCanBeLocal*/
     private final int MAX_INBOUND_TIMEOUT_RETRIES = 2;
@@ -190,6 +193,7 @@ class SocketWiFi {
         threaded_application.logging(activityName + ": SocketWiFi: disconnect()");
         if (shutdown) {
             endRead = true;
+            cancelReconnect();
         }
 
         socketGood = false;
@@ -226,8 +230,9 @@ class SocketWiFi {
         //continue reading until signaled to exit by endRead
         while (!endRead) {
             if (socketGood) {        //skip read when the socket is down
+                BufferedReader reader = inputBR;    // the connection read from; a reconnection replaces it
                 try {
-                    if ((str = inputBR.readLine()) != null) {
+                    if ((str = reader.readLine()) != null) {
                         if (!str.isEmpty()) {
                             threaded_application.extendedLogging(activityName + ": <<-- " + str);
                             comm_thread.heart.restartInboundInterval();
@@ -264,16 +269,14 @@ class SocketWiFi {
                             }
                         }
                     } else { // end of stream: the server has closed the connection
-                        threaded_application.logging(activityName + ": run(): connection closed by the server.");
-                        socketGood = false;     //force reconnection on next send
+                        connectionLost(reader, "connection closed by the server");
                     }
                 } catch (SocketTimeoutException e) {
-                    socketGood = this.SocketCheck();
-                } catch (IOException e) {
-                    if (socketGood) {
-                        threaded_application.logging(activityName + ": run(): WiT rcvr error.");
-                        socketGood = false;     //input buffer error so force reconnection on next send
+                    if (!this.SocketCheck()) {
+                        connectionLost(reader, "connection check failed");
                     }
+                } catch (IOException e) {
+                    connectionLost(reader, "WiT rcvr error");
                 }
             }
             if (!socketGood) {
@@ -299,6 +302,10 @@ class SocketWiFi {
         boolean reconInProg = false;
         //reconnect socket if needed
         if (!socketGood || inboundTimeout) {
+            if (!reconnectAllowed) {
+                threaded_application.logging(activityName + ": send(): connection closed, not sent: " + msg);
+                return;
+            }
             reconnect();
             reconInProg = true;
         }
@@ -308,7 +315,7 @@ class SocketWiFi {
             threaded_application.reconnectAttemptCount = 0;
 
             boolean sent = write(msg);
-            if (!sent && !reconInProg) {
+            if (!sent && !reconInProg && reconnectAllowed) {
                 // the connection was lost since the last message: reconnect at once and send this message again,
                 // rather than drop it and wait for the next message or heartbeat to notice
                 reconnect();
@@ -317,20 +324,77 @@ class SocketWiFi {
             }
 
             if (sent && reconInProg) {
-//                        String status = "Connected to WiThrottle Server at " + mainapp.host_ip + ":" + mainapp.port;
-
-                mainapp.alertCommHandlerWithBundle(message_type.WIT_CON_RECONNECT);
-
-                threaded_application.logging(activityName + ": send(): WiT reconnection successful.");
-                clearInboundTimeout();
-                comm_thread.heart.restartInboundInterval();     //socket is good so restart inbound heartbeat timer
-                mainapp.dccexListsRequested = -1; //invalidate the lists
+                reconnected();
             }
         }
 
         if (!socketGood) {
-            mainapp.commBundleMessageHandler.postDelayed(comm_thread.heart.outboundHeartbeatTimer, 500L);   //try connection again in 0.5 second
+            scheduleReconnect(RECONNECT_RETRY_INTERVAL_MS);     //try connection again shortly
         }
+    }
+
+    // Called on the reader thread when reading from the connection shows that it has been lost.
+    // Only the current connection counts: a read from one that a reconnection has already replaced is ignored.
+    // Reconnection starts without waiting for something to be sent. The first attempt waits one retry interval,
+    // as a server that is shutting down closes its connections before it stops accepting new ones.
+    private void connectionLost(BufferedReader reader, String reason) {
+        if (!socketGood || (reader != inputBR)) {
+            return;
+        }
+        threaded_application.logging(activityName + ": run(): " + reason + ".");
+        socketGood = false;
+        scheduleReconnect(RECONNECT_RETRY_INTERVAL_MS);
+    }
+
+    // Try to re-establish the connection after the delay, on the comm thread.
+    // This does not depend on the WiThrottle heartbeat, which the server may have turned off.
+    private void scheduleReconnect(long delayMs) {
+        if (endRead || !reconnectAllowed || (mainapp.commBundleMessageHandler == null)) {
+            return;
+        }
+        mainapp.commBundleMessageHandler.removeCallbacks(reconnectRetry);
+        mainapp.commBundleMessageHandler.postDelayed(reconnectRetry, delayMs);
+    }
+
+    private void cancelReconnect() {
+        if (mainapp.commBundleMessageHandler != null) {
+            mainapp.commBundleMessageHandler.removeCallbacks(reconnectRetry);
+        }
+    }
+
+    // Runs on the comm thread: one attempt to re-establish a lost connection, repeated until it succeeds
+    // or the connection is closed on purpose.
+    private void retryReconnect() {
+        if (endRead || !reconnectAllowed) {
+            return;
+        }
+        if (socketGood && !inboundTimeout) {    // already re-established, by a send
+            return;
+        }
+        reconnect();
+        if (socketGood) {
+            reconnected();
+        } else {
+            scheduleReconnect(RECONNECT_RETRY_INTERVAL_MS);
+        }
+    }
+
+    // The connection has been re-established.
+    private void reconnected() {
+        threaded_application.reconnectAttemptCount = 0;
+        mainapp.alertCommHandlerWithBundle(message_type.WIT_CON_RECONNECT);   // sends the throttle name and reacquires the locos
+
+        threaded_application.logging(activityName + ": reconnected(): WiT reconnection successful.");
+        clearInboundTimeout();
+        comm_thread.heart.restartInboundInterval();     //socket is good so restart inbound heartbeat timer
+        mainapp.dccexListsRequested = -1; //invalidate the lists
+    }
+
+    // The connection is being closed on purpose (disconnect or exit): from now on, losing it is expected,
+    // so it is not re-established.
+    void stopReconnecting() {
+        reconnectAllowed = false;
+        cancelReconnect();
     }
 
     // Write one message to the server.
