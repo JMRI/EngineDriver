@@ -27,6 +27,7 @@
       * Small tweak to the way TTS loads
       * Add key click to volume button presses
       * Improvements to keyboard speed control for encoders, including acceleration for the 'num /' and 'nem *' commands
+      * gradle update to 9.5.3 + updated versions of some of the libraries
 **Version 2.44.236
 * New Features
       * Shrink Route long button labels.  (Doesn't work on early versions of Android.)
