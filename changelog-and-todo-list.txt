@@ -1246,7 +1246,7 @@
  *   TODO: Add DCC-EX to "Auto-connect to first server?"
  *   TODO: Why does the first connection attempt fail sometimes?
  * disconnect/reconnect
- *   TODO: set limit on reconnect attempts?  A Counter has now been implemented. Need to do someting with it.
+ *   TODO: set limit on reconnect attempts?  A Counter has now been implemented. Need to do something with it.
  *   TODO: On reconnect, consider dropping all locos from the throttles and reacquiring them (like reloading saved locos)
  * at connection or close connection / exit app
  *   TODO: add option to save and automatically load locos on connection to be server specific
