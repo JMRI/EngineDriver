@@ -1,7 +1,7 @@
 # Builds the debug APK and runs Android lint for every pull request and every push to master.
-# For a pull request it also lints the branch the PR is going into, and fails only if the PR
-# adds lint issues; the issues already in master don't fail it. The debug APK and the lint
-# report are kept with each run for 14 days, for anyone to download and try.
+# For a pull request it also lints the branch the PR is going into, and shows each lint issue
+# the PR adds as a warning on its line; lint issues never fail the check. The debug APK and
+# the lint report are kept with each run for 14 days, for anyone to download and try.
 name: Build and lint
 
 on:

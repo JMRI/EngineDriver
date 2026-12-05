@@ -12,9 +12,10 @@ are matched by their path within the Gradle cache's transforms folder, or else b
 their absolute path, since the two checkouts are at different depths.
 
 Appends a Markdown summary to SUMMARY_MD (the job summary in GitHub Actions), and
-prints a GitHub Actions error annotation for each new issue, which GitHub shows on
-that line in the pull request's changed files. Exits 1 if the head report has issues
-the base report does not, 0 otherwise (and always 0 when no base report is given).
+prints a GitHub Actions warning annotation for each new issue, which GitHub shows on
+that line in the pull request's changed files. New issues never fail the check:
+a newer Android Gradle plugin brings new lint checks, which find issues in code the
+pull request does not touch. Exits 0 unless a report cannot be read.
 """
 import collections
 import os
@@ -113,14 +114,14 @@ def escape(text, prop=False):
 
 
 def annotation(issue):
-    """A GitHub Actions error annotation for a new issue, shown on its line in the pull request."""
+    """A GitHub Actions warning annotation for a new issue, shown on its line in the pull request."""
     title = "title=" + escape("New lint issue: " + issue["id"], True)
     if not issue["in_checkout"]:
-        return "::error %s::%s" % (title, escape(issue["file"] + ": " + issue["message"]))
+        return "::warning %s::%s" % (title, escape(issue["file"] + ": " + issue["message"]))
     props = "file=" + escape(issue["file"], True)
     if issue["line"]:
         props += ",line=" + issue["line"]
-    return "::error %s,%s::%s" % (props, title, escape(issue["message"]))
+    return "::warning %s,%s::%s" % (props, title, escape(issue["message"]))
 
 
 def main(argv):
@@ -134,7 +135,7 @@ def main(argv):
         out.write("\n".join(summary(head, base, new, cleared)) + "\n")
     for i in new:
         print(annotation(i))
-    return 1 if new else 0
+    return 0
 
 
 if __name__ == "__main__":
