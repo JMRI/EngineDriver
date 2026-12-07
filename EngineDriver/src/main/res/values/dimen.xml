@@ -81,14 +81,14 @@
 
     <dimen name="headingCornerRadius_neon">4dp</dimen>
 
-    <dimen name="buttonSelectedInsideStroke_neon">2dp</dimen>
+<!--    <dimen name="buttonSelectedInsideStroke_neon">2dp</dimen>-->
 <!--    <dimen name="buttonSelectedInsideStrokePadding_neon">2dp</dimen>-->
 
-    <dimen name="buttonFnSelectedInsideStroke_neon">2dp</dimen>
-    <dimen name="buttonFnSelectedInsideStrokePadding_neon">2dp</dimen>
-    <dimen name="buttonFnCornerRadius_neon">3dp</dimen>
+<!--    <dimen name="buttonFnSelectedInsideStroke_neon">2dp</dimen>-->
+<!--    <dimen name="buttonFnSelectedInsideStrokePadding_neon">2dp</dimen>-->
+<!--    <dimen name="buttonFnCornerRadius_neon">3dp</dimen>-->
 
-    <dimen name="buttonStopSelectedStroke_neon">1px</dimen>
+<!--    <dimen name="buttonStopSelectedStroke_neon">1px</dimen>-->
 <!--    <dimen name="buttonStopSelectedInsideStroke_neon">2dp</dimen>-->
 
     <!-- Reusable theme -->

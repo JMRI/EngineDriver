@@ -258,7 +258,7 @@
     <string name="gamepadTestHelp">下にスクロールして完全な手順を確認してください…\n\nすべての Dpad と 4 つの主ボタンを押しないと、ゲームパッドは機能しません。\n\nすべてのボタンをアクティブにできない場合は、ゲームパッド モードを変更するか (ゲームパッドに付属の説明書を参照)、別のゲームパッド タイプ (上記) を試してください。\n\n\'BACK\' または \'CANCEL\' はテストを終了しますが、ゲームパッドは動作しません。\n「スキップ」するか、ゲームパッドの「速度を下げる」ボタンを 3 回押すと、ゲームパッドが正常に動作しない場合でも、テストに強制的に合格します。\n\'RESET\' を実行すると、ED はまだゲームパッドが使用されていないと判断します。\n「単純な」テストが選択されている場合は、「速度を下げる」ボタンを 1 回押すとテストがスキップされます。\n\nこのページに戻るには、「ゲームパッド テスト n」メニュー オプションを使用してください。</string>
     <string name="gamepadTestHelpNonForced">すべてのボタンをアクティブにできない場合は、ゲームパッド モードを変更するか (デバイスに付属の説明書を参照)、別のゲームパッド タイプ (上記) を試してください。\n初めてスロットル画面からゲームパッドを使用するときは、再テストが必要な場合があります。</string>
     <string name="gamepadTestIncomplete">テストが不完全</string>
-    <string name="gamepadTestInvalidKeycode">このモードには無効なキーコードです</string>
+<!--    <string name="gamepadTestInvalidKeycode">このモードには無効なキーコードです</string>-->
 
     <string name="gamepadTestKeycodeLabel">キーコード:\s\s</string>
 
@@ -279,7 +279,7 @@
     <string name="importServerAutoDialogNeutralButton">部分的</string>
     <string name="importServerAutoDialogPositiveButton">全て</string>
     <string name="toastEndSaveLogFile">ログ記録が停止しました。ファイル %1$s を参照してください。</string>
-    <string name="infoSaveLogFile">ログ記録先: %s</string>
+<!--    <string name="infoSaveLogFile">ログ記録先: %s</string>-->
 
 
     <string name="introEsuMc2QuestionNo">いいえ、自分で設定を選びます</string>
@@ -368,7 +368,7 @@
     <string name="permissionsDeclineButton">衰退</string>
 
 
-    <string name="permissionsConnectToServer">エンジン ドライバーには、最近の接続を保存するための STORAGE アクセス許可と、通話中に操作を一時停止するための PHONE アクセス許可が必要です。</string>
+<!--    <string name="permissionsConnectToServer">エンジン ドライバーには、最近の接続を保存するための STORAGE アクセス許可と、通話中に操作を一時停止するための PHONE アクセス許可が必要です。</string>-->
 
 
     <string name="permissionsPOST_NOTIFICATIONS">エンジン ドライバーには、バックグラウンドにプッシュされたときに警告を表示する NOTIFICATION 権限が必要です。</string>
@@ -1057,15 +1057,15 @@
     <string name="toastConnectRemoveDemoHostError">デモサーバーは環境設定を変更することによってのみ削除できます。</string>
     <string name="toastConnectUnableToLoadPref">ホスト固有の設定をロードできません。ホスト名を取得できません。</string>
     <string name="toastConnectUnableToSavePref">ホスト固有の設定を保存できません。ホスト名を取得できません。</string>
-    <string name="toastConsistEditHelp">タッチすると方向が変わります。エントリを削除するには、左から右にスワイプします。</string>
+<!--    <string name="toastConsistEditHelp">タッチすると方向が変わります。エントリを削除するには、左から右にスワイプします。</string>-->
     <string name="toastDeviceSoundsSimpleLayoutWarning">ファンクションボタンエリアのサイズを大きくすることをお勧めします。そうしないと、ベル/ホーン/ミュートサウンドファンクションにアクセスできなくなります。</string>
     <string name="toastDirectionButtonsSwapped">方向ボタンが一時的に入れ替わりました。それらを永久に交換するには、環境設定を変更してください</string>
     <string name="toastEsuMc2NoButtonPresses">ボタンを押すことはできません: ESU MobileControl Pro は現在停止モードです</string>
     <string name="toastEsuMc2NoLocoChange">ロコ変更は許可されていません: ESU MobileControl Pro は現在停止モードです</string>
     <string name="toastEsuMc2NoThrottleChange">スロットル変更は許可されていません: ESU MobileControl Pro は現在停止モードです</string>
-    <string name="toastFlashlightOffFailed">ごめん！懐中電灯をオフにする際に問題が発生しました&#8230;</string>
+<!--    <string name="toastFlashlightOffFailed">ごめん！懐中電灯をオフにする際に問題が発生しました&#8230;</string>-->
     <string name="toastFlashlightOnFailed">ごめん！懐中電灯のスイッチを入れる際に問題が発生しました&#8230;</string>
-    <string name="toastImmersiveModeDisabled">イマーシブ モードが一時的に無効になっています。環境設定の変更を永続的に無効にするには</string>
+<!--    <string name="toastImmersiveModeDisabled">イマーシブ モードが一時的に無効になっています。環境設定の変更を永続的に無効にするには</string>-->
 
     <string name="toastImportExportCannotImport">設定をインポートできません。ホストに接続されていません。</string>
     <string name="toastImportExportExportFailed">「\\Android\\data\\jmri.enginedriver\\files\\%1$s\」への設定のエクスポートに失敗しました。</string>

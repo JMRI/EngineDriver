@@ -36,7 +36,7 @@
     <color name="red">#ff0000</color>
 
     <color name="transparent">#00000000</color>
-    <color name="darkTint">#5A000000</color>
+<!--    <color name="darkTint">#5A000000</color>-->
     <color name="solidBlack">#ff000000</color>
     <color name="solidWhite">#ffffffff</color>
     <color name="offWhite">#DEDEDE</color>
@@ -80,8 +80,8 @@
     <color name="buttonCommonDisabledStroke_original">#48878787</color>
     <color name="buttonCommonDisabledFill_original">#48878787</color>
 
-    <color name="buttonStopDisabledFill_original">#E3AEB0</color>
-    <color name="buttonStopSelectedFill_original">#ff0000</color>
+<!--    <color name="buttonStopDisabledFill_original">#E3AEB0</color>-->
+<!--    <color name="buttonStopSelectedFill_original">#ff0000</color>-->
     <color name="buttonStopSelectedOutlineStroke_original">#FA3F3F</color>
 
     <color name="buttonStopSelectedFillGradiantLight_original">#FF5959</color>
@@ -164,7 +164,7 @@
     <color name="ultra_grey_dark">#1D1D1D</color>
     <color name="ultra_grey">#FF2a2a2a</color>
 
-    <color name="spinner_divider_ultra">#4A4A4A</color>
+<!--    <color name="spinner_divider_ultra">#4A4A4A</color>-->
 
     <!-- Intro Colours - copied from the old colourful theme -->
 
@@ -199,9 +199,9 @@
     <color name="neon_blue">#0000FF</color>
     <color name="neon_blue_light">#2B2BFF</color>
     <color name="neon_blue_very_light">#3852AF</color>
-    <color name="neon_blue_ultra_light">#9DA3FF</color>
+<!--    <color name="neon_blue_ultra_light">#9DA3FF</color>-->
     <color name="neon_red">#FF0000</color>
-    <color name="neon_red_light">#FF3636</color>
+<!--    <color name="neon_red_light">#FF3636</color>-->
 
     <color name="neon_blue_transparent_75">#BF0000FF</color>
     <color name="neon_blue_transparent_50">#800000FF</color>
@@ -246,8 +246,8 @@
 
     <!-- Neon Green colours -->
 
-    <color name="neon_yellow_very_dark">#616100</color>
-    <color name="neon_yellow_dark">#9E9E00</color>
+<!--    <color name="neon_yellow_very_dark">#616100</color>-->
+<!--    <color name="neon_yellow_dark">#9E9E00</color>-->
     <color name="neon_yellow">#FFFF00</color>
 
     <color name="neon_green_mega_dark">#081200</color>

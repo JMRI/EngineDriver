@@ -737,7 +737,7 @@ T0 - T5 = 为下一个命令指定一个限制
     <string name="toastAccelerometerNotFound">未找到加速度计或已禁用</string>
     <string name="toastLocoChangeNotAllowed">不允许更改机车：偏好设置中已禁用\'移动时改变方向\'</string>
     <string name="toastDirectionButtonsSwapped">方向按钮已临时交换。要永久交换，请在偏好设置中更改</string>
-    <string name="toastImmersiveModeDisabled">沉浸式模式已临时禁用。要永久禁用，请在偏好设置中更改</string>
+<!--    <string name="toastImmersiveModeDisabled">沉浸式模式已临时禁用。要永久禁用，请在偏好设置中更改</string>-->
     <string name="toastThrottleScreenUnlocked">节流阀屏幕已解锁</string>
     <string name="toastShakeWebViewHidden">节流阀网页视图已临时隐藏。再次摇晃以显示。要永久隐藏，请在偏好设置中更改</string>
     <string name="toastShakeWebViewUnavailable">节流阀网页视图必须先在偏好设置中启用</string>
@@ -802,7 +802,7 @@ T0 - T5 = 为下一个命令指定一个限制
     <string name="toastSortedByPosition">按位置排序</string>
 
     <!--    Toast messages for the Consist Edit Activity -->
-    <string name="toastConsistEditHelp">点击可更改方向。向右滑动可删除条目。</string>
+<!--    <string name="toastConsistEditHelp">点击可更改方向。向右滑动可删除条目。</string>-->
 
     <string name="toastRecentCleared">机车已从列表中移除</string>
     <string name="toastRecentConsistCleared">编组已从列表中移除</string>
@@ -810,7 +810,7 @@ T0 - T5 = 为下一个命令指定一个限制
     <!--    Toast messages for the Log Viewer Activity -->
     <string name="toastSaveLogFile">已开始在文件%1$s中记录日志。日志记录将持续到您退出Engine Driver应用。</string>
     <string name="toastEndSaveLogFile">日志记录已停止。请查看文件 %1$s。</string>
-    <string name="infoSaveLogFile">正在记录到：%s</string>
+<!--    <string name="infoSaveLogFile">正在记录到：%s</string>-->
 
     <!--    Toast messages for the Turnouts Activity -->
 
@@ -890,7 +890,7 @@ T0 - T5 = 为下一个命令指定一个限制
     <string name="prefFlashlightSummary">在操作栏显示手电筒按钮</string>
     <string name="prefFlashlightTitle">手电筒按钮？</string>
     <string name="toastFlashlightOnFailed">抱歉！开启手电筒时出现问题&#8230;</string>
-    <string name="toastFlashlightOffFailed">抱歉！关闭手电筒时出现问题&#8230;</string>
+<!--    <string name="toastFlashlightOffFailed">抱歉！关闭手电筒时出现问题&#8230;</string>-->
 
     <string name="webViewButtonBar">网页视图按钮</string>
     <string name="prefWebViewButtonSummary">在操作栏中显示“显示/隐藏 Web 视图”按钮？\\n（需要启用“限制 Web 视图”首选项）</string>
@@ -988,7 +988,7 @@ T0 - T5 = 为下一个命令指定一个限制
     <string name="permissionsACCESS_WIFI_STATE">Engine Driver需要WiFi状态权限来获取当前WiFi SSID。</string>
     <string name="permissionsINTERNET">Engine Driver需要互联网权限来获取当前WiFi SSID。</string>
     <string name="permissionsVIBRATE">Engine Driver需要振动权限来提供额外反馈。</string>
-    <string name="permissionsConnectToServer">Engine Driver需要存储权限来保存最近连接，以及电话权限以在通话时暂停操作。</string>
+<!--    <string name="permissionsConnectToServer">Engine Driver需要存储权限来保存最近连接，以及电话权限以在通话时暂停操作。</string>-->
 
 <!-- needed for API 33 -->
     <string name="permissionsPOST_NOTIFICATIONS">Engine Driver需要通知权限以在应用进入后台时向您发出警告。</string>
@@ -1377,7 +1377,7 @@ T0 - T5 = 为下一个命令指定一个限制
         \n“重置”将使ED认为尚未使用过任何游戏手柄。
         \n如果选择“简单”测试，则只需按下一次“降低速度”按钮即可跳过测试。
         \n\n使用“游戏手柄测试n”菜单选项可返回此屏幕。</string>
-    <string name="gamepadTestInvalidKeycode">此模式的密钥码无效</string>
+<!--    <string name="gamepadTestInvalidKeycode">此模式的密钥码无效</string>-->
     <string name="gamepadTestSkip">跳过</string>
     <string name="gamepadTestKeyCodesUpCode">上</string>
     <string name="gamepadTestKeyCodesDownCode">Dn</string>

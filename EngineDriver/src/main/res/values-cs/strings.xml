@@ -640,7 +640,7 @@
     <string name="gamepadTestIncomplete">Test nedokončen</string>
     <string name="gamepadTestComplete">Test dokončen</string>
     <string name="gamepadTestCompleteToast">Gamepad test dokončen úspěšně</string>
-    <string name="gamepadTestInvalidKeycode">Neplatný kód klávesy pro tento režim</string>
+<!--    <string name="gamepadTestInvalidKeycode">Neplatný kód klávesy pro tento režim</string>-->
 
     <string name="gamepadTestReset">Reset</string>
     <string name="gamepadTestCancel">Zrušit</string>
@@ -685,7 +685,7 @@
     <string name="toastAccelerometerNotFound">Akcelerometr nenalezen nebo je zakázán</string>
     <string name="toastLocoChangeNotAllowed">Změna není dovolena: \'Změna směru během jízdy\' je zakázána v předvolbách</string>
     <string name="toastDirectionButtonsSwapped">Tlačítka směru jsou dočasně vyměněna. Pro jejich trvalou výměnu proveďte změnu v předvolbách</string>
-    <string name="toastImmersiveModeDisabled">Pohlcující režim je dočasně zakázán. Pro trvalý zákaz proveďte změnu v předvolbách</string>
+<!--    <string name="toastImmersiveModeDisabled">Pohlcující režim je dočasně zakázán. Pro trvalý zákaz proveďte změnu v předvolbách</string>-->
     <string name="toastThrottleScreenUnlocked">Obrazovka ovladače je odemčena</string>
     <string name="toastShakeWebViewHidden">Zobrazení webu je dočasně skryto. Pro zobrazení znovu zatřeste. Pro trvalé skrytí proveďte změnu v předvolbách</string>
     <string name="toastShakeWebViewUnavailable">Zobrazení webu musí být nejdříve povoleno v předvolbách</string>
@@ -759,7 +759,7 @@
     <string name="toastSortedById">Seřazeno podle adresy/ID</string>
     <string name="toastSortedByLastUsed">Seřazeno podle posledního použití</string>
     <string name="toastSortedByPosition">Seřazeno podle pozice</string>
-    <string name="toastConsistEditHelp">Dotykem změníte směr. Přetažením doprava odeberete položku.</string>
+<!--    <string name="toastConsistEditHelp">Dotykem změníte směr. Přetažením doprava odeberete položku.</string>-->
 
     <string name="toastRecentCleared">Lokomotiva odstraněna ze seznamu.</string>
     <string name="toastRecentConsistCleared">Souprava odstraněna ze seznamu</string>
@@ -773,7 +773,7 @@
 <!--    <string name="toastTurnoutsRecentsHelp">Dlouhým stiskem odstraníte záznam.</string>-->
 
     <string name="toastEndSaveLogFile">Záznam zastaven. Viz soubor %1$s.</string>
-    <string name="infoSaveLogFile">Přihlašování do: %s</string>
+<!--    <string name="infoSaveLogFile">Přihlašování do: %s</string>-->
     <string name="toastDccexInvalidRosterId">Neplatné ID seznamu \'%1$s\'. Pravděpodobně se nepodaří načíst celý seznam, výhybky a seznamy tras.</string>
     <string name="RecentsNameEditTitle">Název nedávné lokomotivy</string>
     <string name="RecentsNameEditText">Zadejte název lokomotivy</string>
@@ -839,7 +839,7 @@
     <string name="prefFlashlightSummary">Zobrazit tlačítko svítilny na panelu akcí?</string>
     <string name="prefFlashlightTitle">Zobrazit tlačítko svítilny?</string>
     <string name="toastFlashlightOnFailed">Je mi líto! Při zapnutí svítilny došlo k problému&#8230;</string>
-    <string name="toastFlashlightOffFailed">Je mi líto! Při vypnutí svítilny došlo k problému&#8230;</string>
+<!--    <string name="toastFlashlightOffFailed">Je mi líto! Při vypnutí svítilny došlo k problému&#8230;</string>-->
 
     <string name="webViewButtonBar">Tlačítko webového zobrazení</string>
 <!--    <string name="webViewAction">Zobrazit/skrýt webový pohled</string>-->
@@ -934,7 +934,7 @@
     <string name="permissionsACCESS_WIFI_STATE">Engine Driver potřebuje oprávnění ACCESS_WIFI_STATE k načtení aktuálního SSID sítě WiFi.</string>
     <string name="permissionsINTERNET">Engine Driver potřebuje oprávnění INTERNET k načtení aktuálního SSID sítě WiFi.</string>
     <string name="permissionsVIBRATE">Engine Driver potřebuje oprávnění VIBRATE aby poskytl další zpětnou vazbu.</string>
-    <string name="permissionsConnectToServer">Engine Driver potřebuje oprávnění STORAGE pro uložení nedávných připojení a oprávnění PHONE pro pozastavení provozu během hovoru.</string>
+<!--    <string name="permissionsConnectToServer">Engine Driver potřebuje oprávnění STORAGE pro uložení nedávných připojení a oprávnění PHONE pro pozastavení provozu během hovoru.</string>-->
 <!--    <string name="permissionsGotoAppSettings">Prosím povolte tato oprávnění z nastavení aplikace.</string>-->
     <string name="permissionsAppSettingsButton">Nastavení aplikace</string>
     <string name="permissionsDeclineButton">Pokles</string>

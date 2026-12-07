@@ -482,7 +482,7 @@
     <string name="gamepadTestIncomplete">Test unvollständig</string>
     <string name="gamepadTestComplete">Test beendet</string>
     <string name="gamepadTestCompleteToast">Gamepad Test erfolgreich beendet</string>
-    <string name="gamepadTestInvalidKeycode">Ungültiger Tastencode für diesen Modus</string>
+<!--    <string name="gamepadTestInvalidKeycode">Ungültiger Tastencode für diesen Modus</string>-->
     <string name="gamepadTestReset">Zurücksetzen</string>
     <string name="gamepadTestCancel">Abbrechen</string>
     <string name="gamepadTestCancelNonForced">Schließen</string>
@@ -515,7 +515,7 @@
     <string name="toastAccelerometerNotFound">Beschleunigungsmesser nicht gefunden oder ausgeschaltet.</string>
     <string name="toastLocoChangeNotAllowed">Lokwechsel nicht erlaubt: \'Richtungswechsel während Fahrt\' ist in den Voreinstellungen ausgeschaltet.</string>
     <string name="toastDirectionButtonsSwapped">Richtungsknöpfe temporär vertauscht. Um sie permanent zu vertauschen, ändere die Voreinstellungen.</string>
-    <string name="toastImmersiveModeDisabled">Immersiver Modus der Anzeige temporär ausgeschaltet. Um ihn permanent auszuschalten, ändere die Voreinstellungen.</string>
+<!--    <string name="toastImmersiveModeDisabled">Immersiver Modus der Anzeige temporär ausgeschaltet. Um ihn permanent auszuschalten, ändere die Voreinstellungen.</string>-->
     <string name="toastThrottleScreenUnlocked">Fahrregler Bildschirm nicht blockiert.</string>
     <string name="toastShakeWebViewHidden">Web Ansicht temporär ausgeblendet. Schüttle nochmals zum Anzeigen. Um sie permanent auszublenden, ändere die Voreinstellungen.</string>
     <string name="toastShakeWebViewUnavailable" tools:ignore="Typos">Web Anzeige muß zuerst in den Voreinstellungen ermöglicht werden.</string>
@@ -724,7 +724,7 @@
 <!--    <string name="permissionsReadFunctionSettings">Engine Driver benötigt STORAGE-Berechtigungen zum Lesen der Funktionseinstellungen.</string>-->
 <!--    <string name="permissionsStoreFunctionSettings">Engine Driver benötigt SPEICHER-Berechtigungen zum Speichern von Funktionseinstellungen.</string>-->
     <string name="permissionsVIBRATE">Lokomotivführer muss VIBRATE Berechtigungen zusätzliches Feedback geben.</string>
-    <string name="permissionsConnectToServer">Engine Driver benötigt STORAGE-Berechtigungen zum Speichern der letzten Verbindungen und PHONE-Berechtigungen, um Vorgänge während eines Anrufs anzuhalten.</string>
+<!--    <string name="permissionsConnectToServer">Engine Driver benötigt STORAGE-Berechtigungen zum Speichern der letzten Verbindungen und PHONE-Berechtigungen, um Vorgänge während eines Anrufs anzuhalten.</string>-->
 <!--    <string name="permissionsGotoAppSettings">Bitte aktivieren Sie diese Berechtigungen in den App-Einstellungen.</string>-->
     <string name="permissionsAppSettingsButton">App Einstellungen</string>
     <string name="permissionsDeclineButton">Abfall</string>
@@ -775,7 +775,7 @@
     <string name="toastNumThrottles">Gewählter Gasbildschirmtyp nicht unterstützt, dass viele drosselt. Die Reduzierung auf %1$s.</string>
     <string name="prefTtsThrottleResponseTitle">Auf Gamepad Gaswechsel</string>
     <string name="prefTtsThrottleResponseSummary">Wenn Sie wählen Sie eine andere Drossel auf dem Gamepad.</string>
-    <string name="toastFlashlightOffFailed">Es tut uns leid! Es gab ein Problem mit der Taschenlampe Ausschalten&#8230;</string>
+<!--    <string name="toastFlashlightOffFailed">Es tut uns leid! Es gab ein Problem mit der Taschenlampe Ausschalten&#8230;</string>-->
     <string name="cancel">Abbrechen</string>
     <string name="prefEsuMc2StopButtonShortPressSummary">A \\ ‚Kurz drücken \\‘ pausiert die aktuell gesteuerten Lok / bestehen. \\ Nwird zur ursprünglichen Geschwindigkeit zurück, wenn Betrieb wieder aufnehmen.</string>
     <string name="prefEsuMc2EndStopDirectionChangeTitle">Richtungswechsel bei Endanschlag</string>
@@ -840,7 +840,7 @@
     <string name="toastSortedById">Sortiert nach Adresse/ID</string>
     <string name="toastSortedByLastUsed">Sortiert nach der letzten Verwendung</string>
     <string name="toastSortedByPosition">Sortiert nach Position</string>
-    <string name="toastConsistEditHelp">Berühren Sie, um die Richtung ändern.\nSwipe links nach rechts um einen Eintrag zu entfernen.</string>
+<!--    <string name="toastConsistEditHelp">Berühren Sie, um die Richtung ändern.\nSwipe links nach rechts um einen Eintrag zu entfernen.</string>-->
     <string name="consistLocoFacingFront">Vorderseite</string>
     <string name="consistLocoFacingRear">Rückseite</string>
     <string name="editConsistLocoFacingLabel">Zugewandt</string>
