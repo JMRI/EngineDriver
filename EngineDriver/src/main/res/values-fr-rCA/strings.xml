@@ -241,7 +241,7 @@
     <string name="gamepadTestHelp" tools:ignore="TypographyEllipsis">Défiler vers le bas pour consulter l\'ensemble des instructions...\n\nAppuyer sur les 4 extrémités de la croix ainsi que les 4 touches primaires sinon la manette de jeu NE FONCTIONNERA PAS.\n\nSi vous ne pouvez activer l\'ensemble des touches, changer le mode de disposition des boutons de la manette de jeu (suivre les instructions fournies avec votre manette de jeu) ou essayer un différent type de manette de jeu (voir plus haut).\n\n\'RETOUR\' ou \'ANNULER\' terminera le test mais la manette de jeu ne fonctionnera pas.\n\'IGNORER\' ou appuyer à 3 répétitions sur la touche de réduction de vitesse de la manette de jeu forcera la réussite du test et ce même si la manette de jeu ne fonctionne pas correctement.\n\'RÉINITIALISATION\' fera croire à Engine Driver qu\'aucune manette de jeu n\'a été utilisée jusqu\'à présent.\nlfTest \'Simple\' est sélectionné, un simple appui sur la touche \'Réduire vitesse\' annulera le test.\n\nUtiliser les options du menu \'Test de la manette de jeu\' pour revenir à cette page.</string>
     <string name="gamepadTestHelpNonForced">Si vous ne pouvez activer l\'ensemble des boutons, changer le mode de disposition des boutons de la manette de jeu (suivre les instructions fournies avec votre manette de jeu) ou essayer un différent type de manette de jeu (voir plus haut).\nIl peut être nécessaire de refaire le test de la manette de jeu lors de sa première utilisation à partir de l\'écran du régulateur.</string>
 
-    <string name="gamepadTestInvalidKeycode">Code numérique invalide pour ce mode</string>
+<!--    <string name="gamepadTestInvalidKeycode">Code numérique invalide pour ce mode</string>-->
     <string name="gamepadTestKeyboardHelp">Sélectionner \'Ignorer\' ci-dessous pour utiliser le clavier--------------------Commandes du clavier--------------------Haut ou \'+\' ou \'=\' = Augmenter la vitesseBas ou \'-\' = Réduire la vitesse\'X\' = ArrêtGauche ou \'\[\' = Marche arrière (Marche avant si les touches sont interchangées dans les préférences)Droite ou \'\]\' = Marche avant (Marche arrière si les touches sont interchangées dans les préférences)\'D\' = Direction de marche - Alterne entre Avant/Arrière\'N\' = Régulateur suivant\'Z\' = Arrêt completF00 - F28 = FonctionDoit débuter par \'F\' suivi de 2 chiffres\'0\'-\'9\' = Fonctions 0-9Sans aucun préfixe \'F\', \'S\' or \'L\'S000 - S100 = VitesseDoit débuter par \'S\' suivi de 3 chiffresSons de locomotive émis par le téléphone (IPLS)\'B\' = Cloche\'H\' = Klaxon / SiffletShift + \'H\' = Klaxon court\'M\' ou Volume Muet = Rendre IPLS muetT0 - T5 = Spécifier un régulateur pour la prochaine commandeDoit débuter par \'T\' suivi d\'un seul chiffreLa commande qui suivra sera dirigée vers le régulateur spécifié indépendemment de la manette de jeu actuellement sélectionnéeToutes les autres commandes sont ignoréesNe pas compléter \'F\', \'S\' ou \'L\' avec le bon nombre de chiffres annulera cette commande</string>
     <string name="gamepadTestKeycodeLabel">Code de clé:\s\s</string>
 
@@ -261,7 +261,7 @@
     <string name="importServerAutoDialog">Un nouveau fichier de préférences a été trouvé sur ce serveur: (%1$s).\nVoulez-vous importer celles-ci?\n\nAttention!\n\'Complet\' - Toutes vos préférences seront écrasées.\n\n\'Partiel\' - Toutes les préférences, sauf la thématique et quelques préférences de type de page seront écrasées.</string>
 
 
-    <string name="infoSaveLogFile">Enregistré sous: %s</string>
+<!--    <string name="infoSaveLogFile">Enregistré sous: %s</string>-->
 
 
 
@@ -328,7 +328,7 @@
 
 
 
-    <string name="permissionsConnectToServer">Engine Driver nécessite la permission STORAGE pour consigner les connexions récentes et les permissions téléphoniques pour suspendre l\'application lors d\'un appel téléphonique.</string>
+<!--    <string name="permissionsConnectToServer">Engine Driver nécessite la permission STORAGE pour consigner les connexions récentes et les permissions téléphoniques pour suspendre l\'application lors d\'un appel téléphonique.</string>-->
 
 
     <string name="permissionsPOST_NOTIFICATIONS">Engine Driver nécessite la permission NOTIFICATION pour vous aviser avec des notifications lorsque l\'application est basculée en arrière plan.</string>
@@ -961,15 +961,15 @@
     <string name="toastConnectRemoveDemoHostError">Le serveur démo ne peut être supprimé que par une modification aux préférences.</string>
     <string name="toastConnectUnableToLoadPref">Impossble de charger les préférences spécifiques.  Ce nom de serveur est introuvable.</string>
     <string name="toastConnectUnableToSavePref">Impossible de sauvegarder les préférences spécifiquers de ce serveur.  Ce nom de serveur est introuvable.</string>
-    <string name="toastConsistEditHelp">Appuyer pour changer la direction de marche.  Défiler vers la gauche ou la droite pour supprimer une entrée.</string>
+<!--    <string name="toastConsistEditHelp">Appuyer pour changer la direction de marche.  Défiler vers la gauche ou la droite pour supprimer une entrée.</string>-->
     <string name="toastDeviceSoundsSimpleLayoutWarning">Il est recommandé d\'accroître la taille de la zone des touches de fonctions sinon les fonctions sonores Cloche / Klaxon / Muet ne seront pas accessibles</string>
     <string name="toastDirectionButtonsSwapped">Touches de direction de marche temporairement inversées.  Accéder aux préférences pour une inversion permanente, </string>
     <string name="toastEsuMc2NoButtonPresses">Pression sur les touches n\'est pas autorisée: ESU MobileControl Pro actuellement en mode Arrêt</string>
     <string name="toastEsuMc2NoLocoChange">Changement de locomotive n\'est pas autorisé: ESU MobileControl Pro actuellement en mode Arrêt</string>
     <string name="toastEsuMc2NoThrottleChange">Changement de régulateur n\'est pas autorisé: ESU MobileControl Pro actuellement en mode Arrêt</string>
-    <string name="toastFlashlightOffFailed">Désolé!  Un problème est survenu à l\'extinction de la lampe de poche&#8230;</string>
+<!--    <string name="toastFlashlightOffFailed">Désolé!  Un problème est survenu à l\'extinction de la lampe de poche&#8230;</string>-->
     <string name="toastFlashlightOnFailed">Désolé!  Un problème est survenu à l\'activation de la lampe de poche&#8230;</string>
-    <string name="toastImmersiveModeDisabled"> Mode immersif temporairement désactivé.  Accéder aux préférences pour une désactivation permanente.</string>
+<!--    <string name="toastImmersiveModeDisabled"> Mode immersif temporairement désactivé.  Accéder aux préférences pour une désactivation permanente.</string>-->
 
     <string name="toastImportExportCannotImport">Importation des préférences impossible.  Aucune connexion vers un serveur.</string>
     <string name="toastImportExportExportFailed">Exportation des préférences vers \'\\Android\\data\\jmri.enginedriver\\files\\%1$s\' a échoué!</string>

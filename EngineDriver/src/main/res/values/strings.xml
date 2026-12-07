@@ -724,7 +724,7 @@
 
     <!--    <string name="prefImportServerManualTitle">Import from current Server (manually)</string>-->
     <!--    <string name="prefImportServerManualSummary">Server file to \'Import\' a set of preferences from the currently connected server.\nThe file must be in the \'\\Android\\data\\jmri.enginedriver\\files\\\' folder of the server and the Web Server must be running.\nWarning: Import will start immediately on saving this preference.</string>-->
-    <string name="prefImportServerManualDefaultValue" translatable="false">preferences.ed</string>  <!-- DO NOT TRANSLATE -->
+<!--    <string name="prefImportServerManualDefaultValue" translatable="false">preferences.ed</string>  &lt;!&ndash; DO NOT TRANSLATE &ndash;&gt;-->
 
     <string name="prefImportServerAutoTitle">Auto import from all Servers?</string>
     <string name="prefImportServerAutoSummary">Automatically import the preferences from servers on connection.\n(If the file \'[jmri railroad base folder]\\prefs\\engine_driver\\auto_preferences.ed\' is on the server and if it is more recent than the last time checked.)</string>
@@ -966,7 +966,7 @@
     <string name="gamepadTestIncomplete">Test Incomplete</string>
     <string name="gamepadTestComplete">Test Complete</string>
     <string name="gamepadTestCompleteToast">Gamepad test completed successfully</string>
-    <string name="gamepadTestInvalidKeycode">Invalid Keycode for this mode</string>
+<!--    <string name="gamepadTestInvalidKeycode">Invalid Keycode for this mode</string>-->
 
     <string name="gamepadTestReset">Reset</string>
     <string name="gamepadTestCancel">Cancel</string>
@@ -1021,7 +1021,7 @@
     <string name="toastAccelerometerNotFound">Accelerometer not found or is disabled</string>
     <string name="toastLocoChangeNotAllowed">Loco change not allowed: \'Direction change while moving\' is disabled in the preferences</string>
     <string name="toastDirectionButtonsSwapped">Direction Buttons temporarily swapped. To permanently swap them, change in preferences</string>
-    <string name="toastImmersiveModeDisabled">Immersive mode temporarily disabled. To disable permanently change in preferences</string>
+<!--    <string name="toastImmersiveModeDisabled">Immersive mode temporarily disabled. To disable permanently change in preferences</string>-->
     <string name="toastThrottleScreenUnlocked">Throttle Screen Unlocked</string>
     <string name="toastShakeWebViewHidden">Throttle Web View temporarily hidden. Shake again to show. To hide permanently change in preferences</string>
     <string name="toastShakeWebViewUnavailable">Throttle Web View must be enabled in the preferences first</string>
@@ -1102,7 +1102,7 @@
     <string name="toastSortedByPosition">Sorted by Position</string>
 
     <!--    Toast messages for the Consist Edit Activity -->
-    <string name="toastConsistEditHelp">Touch to change facing. Swipe Right to remove an entry.</string>
+<!--    <string name="toastConsistEditHelp">Touch to change facing. Swipe Right to remove an entry.</string>-->
 
     <string name="toastRecentCleared">Loco removed from list</string>
     <string name="toastRecentConsistCleared">Consist removed from list</string>
@@ -1110,7 +1110,7 @@
     <!--    Toast messages for the Log Viewer Activity -->
     <string name="toastSaveLogFile">Logging Started in file %1$s. Logging will continue until you exit the Engine Driver app.</string>
     <string name="toastEndSaveLogFile">Logging Stopped. See file %1$s.</string>
-    <string name="infoSaveLogFile">Logging to: %s</string>
+<!--    <string name="infoSaveLogFile">Logging to: %s</string>-->
 
     <!--    Toast messages for the Turnouts Activity -->
     <!--    <string name="toastRecentTurnoutCleared">Turnout removed from list</string>-->
@@ -1198,7 +1198,7 @@
     <string name="prefFlashlightSummary">Show Flashlight button in action bar</string>
     <string name="prefFlashlightTitle">Flashlight button?</string>
     <string name="toastFlashlightOnFailed">Sorry! There was a problem switching on the flashlight&#8230;</string>
-    <string name="toastFlashlightOffFailed">Sorry! There was a problem switching off the flashlight&#8230;</string>
+<!--    <string name="toastFlashlightOffFailed">Sorry! There was a problem switching off the flashlight&#8230;</string>-->
 
     <string name="webViewButtonBar">Throttle Web View Button</string>
     <!--    <string name="webViewAction">Show/Hide Throttle Web View</string>-->
@@ -1359,7 +1359,7 @@
     <string name="permissionsINTERNET">Engine Driver needs INTERNET permissions to retrieve current WiFi SSID.</string>
     <string name="permissionsVIBRATE">Engine Driver needs VIBRATE permissions to provide additional feedback.</string>
     <!--    <string name="permissionsCHANGE_NETWORK_STATE">Engine Driver needs CHANGE_NETWORK_STATE permissions to turn mobile data on or off.</string>-->
-    <string name="permissionsConnectToServer">Engine Driver needs STORAGE permissions to store recent connections and PHONE permissions to pause operations when on a call.</string>
+<!--    <string name="permissionsConnectToServer">Engine Driver needs STORAGE permissions to store recent connections and PHONE permissions to pause operations when on a call.</string>-->
 
     <!-- needed for API 33 -->
     <!--    <string name="permissionsNEARBY_WIFI_DEVICES">Engine Driver needs NEARBY_WIFI_DEVICES permissions to retrieve current wifi SSID.</string>-->

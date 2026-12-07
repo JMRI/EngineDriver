@@ -60,7 +60,6 @@ import android.hardware.SensorManager;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.media.ToneGenerator;
-import android.media.audiofx.Equalizer;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -991,7 +990,7 @@ public class ThrottleActivity extends AppCompatActivity implements
                         if (!addr.equals(con.getLeadAddr())) // if it is not the lead loco, ignore it
                             break;
 
-                          set_function_state(whichThrottle, function);
+                        set_function_state(whichThrottle, function);
 
                         //ipls equivalents
                         if (((function >= 1) && function <= 2)
@@ -3403,7 +3402,6 @@ public class ThrottleActivity extends AppCompatActivity implements
 
     /** @noinspection UnusedReturnValue*/ //
     private int setActiveThrottleForGamePad(int whichThrottle,int fromThrottle, boolean quiet) {
-        int tempThrottle = whichThrottle;
 
         if ( (fromThrottle == whichThrottle) || (whichThrottle < 0) || (whichThrottle > MAX_SCREEN_THROTTLES)
         || (!mainapp.gamePadDescriptorsAssignedToThrottles[whichThrottle].isEmpty())  // already assigned
@@ -5405,7 +5403,7 @@ public class ThrottleActivity extends AppCompatActivity implements
         }
 
         if (forceSemiRealistic) { // only used for the Sem-Realistic Throttle - ESU Decoder Brakes
-            int newFnState = (buttonPressMessageType == button_press_message_type.UP) ? 0 : 1;
+//            int newFnState = (buttonPressMessageType == button_press_message_type.UP) ? 0 : 1;
 //            mainapp.sendMsg(mainapp.comm_msg_handler, message_type.FORCE_FUNCTION, mainapp.throttleIntToString(whichThrottle) + "*", function, newFnState);
             mainapp.setFunction(whichThrottle, "*", function, buttonPressMessageType, true);
 

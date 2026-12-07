@@ -510,7 +510,7 @@
     <string name="gamepadTestIncomplete">Prova incompleta</string>
     <string name="gamepadTestComplete">Prova completada</string>
     <string name="gamepadTestCompleteToast">Prova gamepad completada satisfactoriament</string>
-    <string name="gamepadTestInvalidKeycode">Codi de tecla no vàlid para aquest mode</string>
+<!--    <string name="gamepadTestInvalidKeycode">Codi de tecla no vàlid para aquest mode</string>-->
     <string name="gamepadTestReset">Reinicia</string>
     <string name="gamepadTestCancel">Cancel·la</string>
     <string name="gamepadTestCancelNonForced">Tanca</string>
@@ -529,7 +529,7 @@
     <string name="toastAccelerometerNotFound">Acceleròmetre no trobat o deshabilitat</string>
     <string name="toastLocoChangeNotAllowed">Canvi de la Locomotora no perms:\'El canvi de direcció mentre hi ha moviment\' està deshabilitat en les preferències</string>
     <string name="toastDirectionButtonsSwapped">Botons de direcció canviats temporalment. Per fer el canvi permanent, fes el canvi en les preferències</string>
-    <string name="toastImmersiveModeDisabled">Mode immersiu temporalment deshabilitat. Per a deshabilitar-lo permanentement realitza el canvi en les preferències</string>
+<!--    <string name="toastImmersiveModeDisabled">Mode immersiu temporalment deshabilitat. Per a deshabilitar-lo permanentement realitza el canvi en les preferències</string>-->
     <string name="toastThrottleScreenUnlocked">Pantalla del Controlador desbloquejada</string>
     <string name="toastShakeWebViewHidden">Vista web oculta temporalment. Sacseja de nou per mostrar. Per amagar permanentment canvia-ho a les preferències</string>
     <string name="toastShakeWebViewUnavailable">La vista web ha d\'estar habilitada en les preferències primer</string>
@@ -807,7 +807,7 @@
     <string name="permissionsACCESS_WIFI_STATE">Engine Driver necessita permisos ACCESS_WIFI_STATE per obtenir informació de la connexó wifi SSID</string>
     <string name="permissionsINTERNET">Engine Driver necessita permisos INTERNET per obtenir informació de la connexó wifi SSID</string>
     <string name="permissionsVIBRATE">Engine Driver necessita permisos vibrar per proporcionar informació addicional</string>
-    <string name="permissionsConnectToServer">Engine Driver necessita permisos D\'EMMAGATZEMATGE per emmagatzemar les connexions recents i els permisos del TELÈFON per aturar les operacions en una trucada</string>
+<!--    <string name="permissionsConnectToServer">Engine Driver necessita permisos D\'EMMAGATZEMATGE per emmagatzemar les connexions recents i els permisos del TELÈFON per aturar les operacions en una trucada</string>-->
 <!--    <string name="permissionsGotoAppSettings">Permet aquests permisos de la configuració de l\'aplicació</string>-->
     <string name="permissionsAppSettingsButton">Configuració de l\'aplicació</string>
     <string name="permissionsDeclineButton">Declinar</string>
@@ -869,7 +869,7 @@
     <string name="RecentConsistsNameEditTitle">Nom recent de la Tracció Múltiple</string>
     <string name="RecentsNameEditText">Introduïu un nom per a la Locomotora</string>
     <string name="toastEndSaveLogFile">Registre aturat. Vegeu el fitxer %1$s.</string>
-    <string name="infoSaveLogFile">Inici de sessió a: %s</string>
+<!--    <string name="infoSaveLogFile">Inici de sessió a: %s</string>-->
     <string name="toastDccexInvalidRosterId">L\'identificador de la llista \'%1$s\' no és vàlid. Probablement no es carregaran les llistes completes de la llista, els desviaments i les rutes.</string>
     <string name="RecentsNameEditTitle">Nom recent de la Locomotora</string>
     <string name="prefLimitSpeedButtonSummary">Opció per mostrar una tecla que limita la velocitat màxima d\'una Locomotora</string>
@@ -888,7 +888,7 @@
     <string name="toastSortedById">Ordenat per Adreça/Id</string>
     <string name="toastSortedByLastUsed">Ordenat per darrera vegada utilitzat</string>
     <string name="toastSortedByPosition">Ordenat per posició</string>
-    <string name="toastConsistEditHelp">Toca per canviar de direcció.\nLlisca cap a la dreta per eliminar una entrada</string>
+<!--    <string name="toastConsistEditHelp">Toca per canviar de direcció.\nLlisca cap a la dreta per eliminar una entrada</string>-->
     <string name="consistLocoFacingFront">Frontal anterior</string>
     <string name="consistLocoFacingRear">Frontal posterior</string>
     <string name="editConsistLocoFacingLabel">Frontal de</string>
@@ -1121,7 +1121,7 @@
     <string name="TtsGamepadTestSpeedMax">Màxim</string>
     <string name="TtsGamepadTestSpeedZero">Zero</string>
 <!--    <string name="webViewAction">Ukázat/Skrýt zobrazit Web</string>-->
-    <string name="toastFlashlightOffFailed">Ho sento! S\'ha produït un problema en apagar la llanterna&#8230;</string>
+<!--    <string name="toastFlashlightOffFailed">Ho sento! S\'ha produït un problema en apagar la llanterna&#8230;</string>-->
     <string name="webViewButtonBar">Tlačítko zobrazit Web</string>
     <string name="prefGamePadDoublePressStopSummary">Trieu l\'acció quan premeu qualsevol botó que es configuri com a \"parar\"</string>
     <string name="prefGamePadDoublePressStopTitle">Acció de parada de doble premsa</string>

@@ -545,7 +545,7 @@
     <string name="gamepadTestIncomplete">Test Incompleto</string>
     <string name="gamepadTestComplete">Test Completo</string>
     <string name="gamepadTestCompleteToast">Gamepad testato completamente con successo</string>
-    <string name="gamepadTestInvalidKeycode">Codice tasto invalido per questo modo</string>
+<!--    <string name="gamepadTestInvalidKeycode">Codice tasto invalido per questo modo</string>-->
     <string name="gamepadTestReset">Ripristinare</string>
     <string name="gamepadTestCancel">Cancellare</string>
     <string name="gamepadTestCancelNonForced">Chiudere</string>
@@ -562,7 +562,7 @@
     <string name="toastAccelerometerNotFound">Accelerometro non trovato o disabilitato</string>
     <string name="toastLocoChangeNotAllowed">Cambio di locomotiva non permesso:\'Cambio di Direzione in Movimento\' è disabilitato nelle preferenze.</string>
     <string name="toastDirectionButtonsSwapped">Pulsanti di Direzione temporaneamente invertiti. Per scambiarli permanentemente, alterare le preferenze.</string>
-    <string name="toastImmersiveModeDisabled">Modo Immersivo disabilitato temporaneamente. Per disabilitare permanentemente, alterare le preferenze.</string>
+<!--    <string name="toastImmersiveModeDisabled">Modo Immersivo disabilitato temporaneamente. Per disabilitare permanentemente, alterare le preferenze.</string>-->
     <string name="toastThrottleScreenUnlocked">Schermo Controllore Sbloccato</string>
     <string name="toastShakeWebViewHidden">Vista Web temporaneamente nascosta. Scuotere di nuovo per mostrare. Per nascondere permanentemente, alterare le preferenze.</string>
     <string name="toastShakeWebViewUnavailable">Vista Webe deve essere abilitata nelle preferenze per primo</string>
@@ -716,7 +716,7 @@
 <!--    <string name="permissionsReadFunctionSettings">Engine Driver ha bisogno delle autorizzazioni di STORAGE per leggere le impostazioni della funzione.</string>-->
 <!--    <string name="permissionsStoreFunctionSettings">Engine Driver ha bisogno delle autorizzazioni di STORAGE per memorizzare le impostazioni delle funzioni.</string>-->
     <string name="permissionsVIBRATE">Engine Driver ha bisogno di autorizzazioni vibrano di fornire un feedback aggiuntivo.</string>
-    <string name="permissionsConnectToServer">Engine Driver ha bisogno delle autorizzazioni di STORAGE per memorizzare le connessioni recenti e le autorizzazioni PHONE per mettere in pausa le operazioni durante una chiamata.</string>
+<!--    <string name="permissionsConnectToServer">Engine Driver ha bisogno delle autorizzazioni di STORAGE per memorizzare le connessioni recenti e le autorizzazioni PHONE per mettere in pausa le operazioni durante una chiamata.</string>-->
 <!--    <string name="permissionsGotoAppSettings">Si prega di abilitare queste autorizzazioni dalle impostazioni dell\'app.</string>-->
     <string name="permissionsAppSettingsButton">Impostazioni dell\'app</string>
     <string name="permissionsDeclineButton">Declino</string>
@@ -800,7 +800,7 @@
     <string name="RecentConsistsNameEditTitle">Recenti Consistono Nome</string>
     <string name="RecentsNameEditText">Inserire un nome per il Loco</string>
     <string name="toastEndSaveLogFile">Registrazione interrotta. Consultare il file %1$s.</string>
-    <string name="infoSaveLogFile">Accesso a: %s</string>
+<!--    <string name="infoSaveLogFile">Accesso a: %s</string>-->
     <string name="toastDccexInvalidRosterId">ID elenco non valido \'%1$s\'. È probabile che l\'intero elenco di elenchi, scambi e percorsi non venga caricato.</string>
     <string name="RecentsNameEditTitle">Recenti Nome Loco</string>
     <string name="rosterDetailsDialogTitle">Selezionare tra Roster Entries</string>
@@ -813,7 +813,7 @@
     <string name="toastSortedById">Ordinati per indirizzo/ID</string>
     <string name="toastSortedByLastUsed">Ordinati per ultimo utilizzo</string>
     <string name="toastSortedByPosition">Ordinati per posizione</string>
-    <string name="toastConsistEditHelp">Toccare per cambiare direzione.\nSwipe sinistra a destra per rimuovere una voce.</string>
+<!--    <string name="toastConsistEditHelp">Toccare per cambiare direzione.\nSwipe sinistra a destra per rimuovere una voce.</string>-->
     <string name="consistLocoFacingFront">Davanti</string>
     <string name="consistLocoFacingRear">Posteriore</string>
     <string name="editConsistLocoFacingLabel">Di fronte</string>

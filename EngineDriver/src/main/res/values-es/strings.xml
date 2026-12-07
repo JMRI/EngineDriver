@@ -511,7 +511,7 @@
     <string name="gamepadTestIncomplete">Prueba incompleta</string>
     <string name="gamepadTestComplete">Prueba completada</string>
     <string name="gamepadTestCompleteToast">Prueba gamepad completada satisfactoriamente</string>
-    <string name="gamepadTestInvalidKeycode">Código de tecla no válido para este modo</string>
+<!--    <string name="gamepadTestInvalidKeycode">Código de tecla no válido para este modo</string>-->
     <string name="gamepadTestReset">Reinicia</string>
     <string name="gamepadTestCancel">Cancela</string>
     <string name="gamepadTestCancelNonForced">Cierra</string>
@@ -528,7 +528,7 @@
     <string name="toastAccelerometerNotFound">Acelerómetro no encontrado o deshabilitado</string>
     <string name="toastLocoChangeNotAllowed">Cambio de Locomotora no permitido:\'El cambio de dirección mientras hay movimiento\' está deshabilitado en las preferencias</string>
     <string name="toastDirectionButtonsSwapped">Botones de dirección temporalmente cambiados. Para que el cambio sea permanente, realiza el cambio en las preferencias</string>
-    <string name="toastImmersiveModeDisabled">Modo inmersivo temporalmente deshabilitado. Para deshabilitarlo permanentemente realiza el cambio en las preferencias</string>
+<!--    <string name="toastImmersiveModeDisabled">Modo inmersivo temporalmente deshabilitado. Para deshabilitarlo permanentemente realiza el cambio en las preferencias</string>-->
     <string name="toastThrottleScreenUnlocked">Pantalla de Controlador desbloqueada</string>
     <string name="toastShakeWebViewHidden">Vista web oculta temporalmente. Agita de nuevo para mostrar. Para esconder permanentemente cámbialo en las preferencias</string>
     <string name="toastShakeWebViewUnavailable">La vista web debe estar habilitada en las preferencias primero</string>
@@ -798,7 +798,7 @@
     <string name="permissionsWriteSettingsAdditional2">Ignora esto si no necesitas que el Engine Driver modifique el brillo de la pantalla de tu dispositivo</string>
     <string name="permissionsACCESS_FINE_LOCATION">Engine Driver necesita permisos de GEOLOCALIZACION para obtener información de la conexión wifi SSID</string>
     <string name="permissionsVIBRATE">Engine Driver necesita permisos vibrar para proporcionar información adicional</string>
-    <string name="permissionsConnectToServer">Engine Driver necesita permisos de ALMACENAMIENTO para almacenar conexiones recientes y permisos de TELÉFONO para pausar las operaciones durante una llamada</string>
+<!--    <string name="permissionsConnectToServer">Engine Driver necesita permisos de ALMACENAMIENTO para almacenar conexiones recientes y permisos de TELÉFONO para pausar las operaciones durante una llamada</string>-->
 <!--    <string name="permissionsGotoAppSettings">Por favor habilite estos permisos desde la configuración de la aplicación</string>-->
     <string name="permissionsAppSettingsButton">Ajustes de aplicacion</string>
     <string name="permissionsDeclineButton">Rechazar</string>
@@ -866,7 +866,7 @@
     <string name="RecentConsistsNameEditTitle">Nombres recientes de Tracciones Múltiples</string>
     <string name="RecentsNameEditText">Introduzca un nombre para una Locomotora</string>
     <string name="toastEndSaveLogFile">Registro detenido. Ver archivo %1$s.</string>
-    <string name="infoSaveLogFile">Iniciando sesión en: %s</string>
+<!--    <string name="infoSaveLogFile">Iniciando sesión en: %s</string>-->
     <string name="toastDccexInvalidRosterId">ID de lista no válido \'%1$s\'. Es probable que no se carguen todas las listas de listas, desvíos y rutas.</string>
     <string name="RecentsNameEditTitle">Nombres recientes de Locomotoras</string>
     <string name="rosterDetailsDialogTitle">Detalles de la flota para </string>
@@ -879,7 +879,7 @@
     <string name="toastSortedById">Ordenado por dirección/ID</string>
     <string name="toastSortedByLastUsed">Ordenado por última vez utilizado</string>
     <string name="toastSortedByPosition">Ordenado por posición</string>
-    <string name="toastConsistEditHelp">Toque para cambiar de dirección.\nDeslice hscia la derecha para eliminar una entrada</string>
+<!--    <string name="toastConsistEditHelp">Toque para cambiar de dirección.\nDeslice hscia la derecha para eliminar una entrada</string>-->
     <string name="consistLocoFacingFront">Frontal anterior</string>
     <string name="consistLocoFacingRear">Frontal posterior</string>
     <string name="editConsistLocoFacingLabel">Frente a</string>

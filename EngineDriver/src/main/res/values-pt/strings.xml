@@ -552,7 +552,7 @@
     <string name="gamepadTestIncomplete">Teste Incompleto</string>
     <string name="gamepadTestComplete">Teste Completo</string>
     <string name="gamepadTestCompleteToast">Gamepad testado completamente com sucesso</string>
-    <string name="gamepadTestInvalidKeycode">Código tecla inválido para este modo</string>
+<!--    <string name="gamepadTestInvalidKeycode">Código tecla inválido para este modo</string>-->
     <string name="gamepadTestReset">Reiniciar</string>
     <string name="gamepadTestCancel">Cancelar</string>
     <string name="gamepadTestCancelNonForced">Fechar</string>
@@ -569,7 +569,7 @@
     <string name="toastAccelerometerNotFound">Acelerômetro não encontrado ou desabilitado</string>
     <string name="toastLocoChangeNotAllowed">Troca de locomotiva não permitida:\'Mudança de Direção em Movimento\' está desabilitado nas preferências.</string>
     <string name="toastDirectionButtonsSwapped">Botões de Direção temporariamente invertidos. Para invertê-los permanentemente, alterar as preferências.</string>
-    <string name="toastImmersiveModeDisabled">Modo Imersivo temporariamente desabilitado. Para desabilitar permanentemente alterar as preferências.</string>
+<!--    <string name="toastImmersiveModeDisabled">Modo Imersivo temporariamente desabilitado. Para desabilitar permanentemente alterar as preferências.</string>-->
     <string name="toastThrottleScreenUnlocked">Tela Controlador Desbloqueada</string>
     <string name="toastShakeWebViewHidden">Vista Web temporariamente escondida. Agitar novamente para mostrar. Para esconder permanentemente alterar as preferências.</string>
     <string name="toastShakeWebViewUnavailable">Vista Web deve ser abilitada nas preferências primeiro</string>
@@ -723,7 +723,7 @@
 <!--    <string name="permissionsReadFunctionSettings">Engine Driver precisa de permissões STORAGE para ler as configurações das funções.</string>-->
 <!--    <string name="permissionsStoreFunctionSettings">Engine Driver precisa de permissões STORAGE para armazenar configurações de função.</string>-->
     <string name="permissionsVIBRATE">Engine Driver precisa de permissões vibrar para fornecer feedback adicional.</string>
-    <string name="permissionsConnectToServer">Engine Driver precisa de permissões STORAGE para armazenar conexões recentes e permissões PHONE para pausar operações quando em uma chamada.</string>
+<!--    <string name="permissionsConnectToServer">Engine Driver precisa de permissões STORAGE para armazenar conexões recentes e permissões PHONE para pausar operações quando em uma chamada.</string>-->
 <!--    <string name="permissionsGotoAppSettings">Por favor ative estas permissões nas configurações do aplicativo.</string>-->
     <string name="permissionsAppSettingsButton">Configurações do aplicativo</string>
     <string name="permissionsDeclineButton">Declínio</string>
@@ -802,7 +802,7 @@
     <string name="RecentConsistsNameEditTitle">Recentes Consistem Nome</string>
     <string name="RecentsNameEditText">Digite um nome para o Loco</string>
     <string name="toastEndSaveLogFile">O registro de logs foi interrompido. Consulte o arquivo %1$s.</string>
-    <string name="infoSaveLogFile">Registrando em: %s</string>
+<!--    <string name="infoSaveLogFile">Registrando em: %s</string>-->
     <string name="toastDccexInvalidRosterId">ID de lista inválido \'%1$s\'. Listas inteiras de listas, comparecimentos e rotas provavelmente não serão carregadas.</string>
     <string name="RecentsNameEditTitle">Recentes Nome Loco</string>
     <string name="rosterDetailsDialogTitle">Seleccione a partir Roster Entradas</string>
@@ -815,7 +815,7 @@
     <string name="toastSortedById">Ordenado por endereço/ID</string>
     <string name="toastSortedByLastUsed">Ordenado pela última vez usada</string>
     <string name="toastSortedByPosition">Ordenado por posição</string>
-    <string name="toastConsistEditHelp">Toque para mudar de direção.\nSwipe esquerda para a direita para remover uma entrada.</string>
+<!--    <string name="toastConsistEditHelp">Toque para mudar de direção.\nSwipe esquerda para a direita para remover uma entrada.</string>-->
     <string name="consistLocoFacingFront">Frente</string>
     <string name="consistLocoFacingRear">traseiro</string>
     <string name="editConsistLocoFacingLabel">Voltado para</string>
