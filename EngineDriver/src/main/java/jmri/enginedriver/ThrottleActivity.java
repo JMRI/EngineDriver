@@ -6433,7 +6433,7 @@ public class ThrottleActivity extends AppCompatActivity implements
 //                scale = (float) onCreateSavedInstanceState.getSerializable(("scale"));
 //            }
             if (onCreateSavedInstanceState.containsKey("scale"))
-                scale = (float) onCreateSavedInstanceState.getFloat(("scale"));
+                scale = onCreateSavedInstanceState.getFloat(("scale"));
         }
         webView.setInitialScale((int) (100 * scale));
         webView.clearCache(true);   // force fresh JavaScript download on first connection
