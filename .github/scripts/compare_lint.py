@@ -4,17 +4,42 @@ Usage: compare_lint.py SUMMARY_MD HEAD_XML HEAD_ROOT [BASE_XML BASE_ROOT]
 
 HEAD_ROOT and BASE_ROOT are the checkout folders, so file paths can be compared
 between the two. An issue is matched by its check, file and message, not its line,
-so code that only moves does not count as new.
+so code that only moves does not count as new. Numbers in the message are ignored
+when matching, so an issue whose message only reports a changed figure (such as
+VectorPath's path length, or a version in GradleDependency) is not new either.
+Files outside the checkout (such as a library's lint checks in the Gradle cache)
+are matched by their path within the Gradle cache's transforms folder, or else by
+their absolute path, since the two checkouts are at different depths.
 
 Appends a Markdown summary to SUMMARY_MD (the job summary in GitHub Actions), and
-prints a GitHub Actions error annotation for each new issue, which GitHub shows on
-that line in the pull request's changed files. Exits 1 if the head report has issues
-the base report does not, 0 otherwise (and always 0 when no base report is given).
+prints a GitHub Actions warning annotation for each new issue, which GitHub shows on
+that line in the pull request's changed files. New issues never fail the check:
+a newer Android Gradle plugin brings new lint checks, which find issues in code the
+pull request does not touch. Exits 0 unless a report cannot be read.
 """
 import collections
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
+
+# A number standing on its own, such as 3833 or 1.10.0, but not part of a name such
+# as KeyCode_A1 or mipmap-anydpi-v26.
+NUMBER = re.compile(r"(?<![\w.])\d+(?:\.\d+)*(?!\w)")
+
+# A Gradle cache transforms folder, up to and including its hash folder.
+GRADLE_TRANSFORMS = re.compile(r"^.*/transforms/[^/]+/")
+
+
+def match_path(f, root):
+    """The file's path for matching, and whether it is inside the checkout at root."""
+    if not os.path.isabs(f):
+        return f.replace("\\", "/"), True
+    rel = os.path.relpath(f, root)
+    if rel != os.pardir and not rel.startswith(os.pardir + os.sep):
+        return rel.replace("\\", "/"), True
+    f = f.replace("\\", "/")
+    return GRADLE_TRANSFORMS.sub("gradle-cache/", f), False
 
 
 def read(path, root):
@@ -25,12 +50,12 @@ def read(path, root):
         loc = issue.find("location")
         f = loc.get("file", "") if loc is not None else ""
         line = loc.get("line", "") if loc is not None else ""
-        if os.path.isabs(f):
-            f = os.path.relpath(f, root)
+        f, in_checkout = match_path(f, root)
         issues.append({
             "severity": issue.get("severity", ""),
             "id": issue.get("id", ""),
-            "file": f.replace("\\", "/"),
+            "file": f,
+            "in_checkout": in_checkout,
             "line": line,
             "message": issue.get("message", ""),
         })
@@ -38,7 +63,7 @@ def read(path, root):
 
 
 def key(issue):
-    return (issue["id"], issue["file"], issue["message"])
+    return (issue["id"], issue["file"], NUMBER.sub("#", issue["message"]))
 
 
 def new_and_cleared(head, base):
@@ -89,12 +114,14 @@ def escape(text, prop=False):
 
 
 def annotation(issue):
-    """A GitHub Actions error annotation for a new issue, shown on its line in the pull request."""
-    where = "file=" + escape(issue["file"], True)
+    """A GitHub Actions warning annotation for a new issue, shown on its line in the pull request."""
+    title = "title=" + escape("New lint issue: " + issue["id"], True)
+    if not issue["in_checkout"]:
+        return "::warning %s::%s" % (title, escape(issue["file"] + ": " + issue["message"]))
+    props = "file=" + escape(issue["file"], True)
     if issue["line"]:
-        where += ",line=" + issue["line"]
-    return "::error %s,title=%s::%s" % (where, escape("New lint issue: " + issue["id"], True),
-                                        escape(issue["message"]))
+        props += ",line=" + issue["line"]
+    return "::warning %s,%s::%s" % (props, title, escape(issue["message"]))
 
 
 def main(argv):
@@ -108,7 +135,7 @@ def main(argv):
         out.write("\n".join(summary(head, base, new, cleared)) + "\n")
     for i in new:
         print(annotation(i))
-    return 1 if new else 0
+    return 0
 
 
 if __name__ == "__main__":
