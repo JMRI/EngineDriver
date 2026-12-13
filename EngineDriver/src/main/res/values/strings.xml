@@ -643,6 +643,11 @@
     <string name="prefDisplaySpeedArrowsTitle">Display Speed buttons?</string>
     <string name="prefDisplaySpeedArrowsSummary">Display buttons next to Speed Sliders to change loco speed</string>
 
+    <string name="prefSpeedArrowUpLabelTitle">Increase Speed label</string>
+    <string name="prefSpeedArrowUpLabelSummary">Label for the Increase Speed button</string>
+    <string name="prefSpeedArrowDownLabelTitle">Decrease Speed label</string>
+    <string name="prefSpeedArrowDownLabelSummary">Label for the Decrease Speed button</string>
+
     <string name="prefSelectedLocoIndicatorTitle">Additional selected loco Indicator</string>
     <string name="prefSelectedLocoIndicatorSummary">Additional highlight of the Loco Select button based on the selection method</string>
     <string name="prefSelectedLocoIndicatorDefaultValue" translatable="false">None</string>  <!-- DO NOT TRANSLATE -->

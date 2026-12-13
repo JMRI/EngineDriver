@@ -1392,6 +1392,33 @@ public class PreferencesActivity extends AppCompatActivity implements Preference
         }
     }
 
+    private void showHideSpeedButtonPreferences(PreferenceScreen prefScreen) {
+        boolean prefDisplaySpeedButtons = prefs.getBoolean("prefDisplaySpeedButtons", false);
+
+        enableDisablePreference(prefScreen, "prefSpeedArrowUpLabel", prefDisplaySpeedButtons);
+        enableDisablePreference(prefScreen, "prefSpeedArrowDownLabel", prefDisplaySpeedButtons);
+    }
+
+    @SuppressLint("ApplySharedPref")
+    private void checkSpeedButtonLabels(PreferenceScreen prefScreen,SharedPreferences sharedPreferences, String key) {
+        EditTextPreference prefText = prefScreen.findPreference(key);
+        String defaultValue = getResources().getString(R.string.UpButton);
+        String label = prefs.getString("prefSpeedArrowUpLabel", defaultValue).trim();
+        if (label.isEmpty()) {
+            sharedPreferences.edit().putString("prefSpeedArrowUpLabel", defaultValue).commit();
+            assert prefText != null;
+            prefText.setText(defaultValue);
+        }
+
+        defaultValue = getResources().getString(R.string.DownButton);
+        label = prefs.getString("prefSpeedArrowDownLabel", defaultValue).trim();
+        if (label.isEmpty()) {
+            sharedPreferences.edit().putString("prefSpeedArrowDownLabel", defaultValue).commit();
+            assert prefText != null;
+            prefText.setText(defaultValue);
+        }
+    }
+
     private void showHideLimitSpeedPreferences(PreferenceScreen prefScreen) {
         boolean prefLimitSpeedButton = prefs.getBoolean("prefLimitSpeedButton", false);
 
@@ -2423,6 +2450,7 @@ public class PreferencesActivity extends AppCompatActivity implements Preference
             parentActivity.showHideSemiRealisticThrottlePreferences(getPreferenceScreen());
             parentActivity.showHideEsuMc2Preferences(getPreferenceScreen());
             parentActivity.showHideDccexPreferences(getPreferenceScreen());
+            parentActivity.showHideSpeedButtonPreferences(getPreferenceScreen());
         }
 
         @Override
@@ -2818,7 +2846,13 @@ public class PreferencesActivity extends AppCompatActivity implements Preference
                     case "prefVolumeAccelerationPeriod":
                         parentActivity.limitIntPrefValue(getPreferenceScreen(), sharedPreferences, key, 1, 999, "100");
                         break;
-
+                    case "prefDisplaySpeedButtons":
+                        parentActivity.showHideSpeedButtonPreferences(getPreferenceScreen());
+                        break;
+                    case "prefSpeedArrowUpLabel":
+                    case "prefSpeedArrowDownLabel":
+                        parentActivity.checkSpeedButtonLabels(getPreferenceScreen(), sharedPreferences, key);
+                        break;
                 }
                 parentActivity.updatePreference(findPreference(key));
             }
