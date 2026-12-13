@@ -1898,8 +1898,8 @@ public class ThrottleActivity extends AppCompatActivity implements
 
         speedButtonLeftText = getApplicationContext().getResources().getString(R.string.LeftButton);
         speedButtonRightText = getApplicationContext().getResources().getString(R.string.RightButton);
-        speedButtonUpText = getApplicationContext().getResources().getString(R.string.UpButton);
-        speedButtonDownText = getApplicationContext().getResources().getString(R.string.DownButton);
+        speedButtonUpText = prefs.getString("prefSpeedArrowUpLabel", getApplicationContext().getResources().getString(R.string.UpButton)).trim();
+        speedButtonDownText = prefs.getString("prefSpeedArrowDownLabel", getApplicationContext().getResources().getString(R.string.DownButton)).trim();
 
         prefSwapForwardReverseButtons = prefs.getBoolean("prefSwapForwardReverseButtons", getResources().getBoolean(R.bool.prefSwapForwardReverseButtonsDefaultValue));
         prefSwapForwardReverseButtonsLongPress = prefs.getBoolean("prefSwapForwardReverseButtonsLongPress", getResources().getBoolean(R.bool.prefSwapForwardReverseButtonsLongPressDefaultValue));
@@ -1918,6 +1918,12 @@ public class ThrottleActivity extends AppCompatActivity implements
             FullRightText[throttleIndex] = DIRECTION_BUTTON_RIGHT_TEXT;
             dirLeftIndicationText[throttleIndex] = "";
             dirRightIndicationText[throttleIndex] = "";
+
+            if (bRightSpeeds[throttleIndex] != null)
+                bRightSpeeds[throttleIndex].setText(speedButtonUpText);
+            if (bLeftSpeeds[throttleIndex] != null)
+                bLeftSpeeds[throttleIndex].setText(speedButtonDownText);
+
         }
 
         if (((prefLeftDirectionButtons.equals(DIRECTION_BUTTON_LEFT_TEXT)) && (prefRightDirectionButtons.equals(DIRECTION_BUTTON_RIGHT_TEXT)))
@@ -5066,7 +5072,7 @@ public class ThrottleActivity extends AppCompatActivity implements
 
 
     // Listeners for the Stop buttons
-    private class StopButtonTouchListener implements View.OnTouchListener {
+    private class StopButtonTouchListener implements View.OnClickListener, View.OnTouchListener {
         int whichThrottle;
 
         private StopButtonTouchListener(int newWhichThrottle) {
@@ -5127,14 +5133,22 @@ public class ThrottleActivity extends AppCompatActivity implements
 
             return true;
         }
+
+        // button handling is normally done by the onTouch
+        // the onClick has been added to support voice commands
+        @Override
+        public void onClick(View v) {
+            mainapp.exitDoubleBackButtonInitiated = 0;
+            doStop();
+            setStopButton(whichThrottle, false);
+        }
     }
 
     // Listeners for the Select Loco buttons
-//    protected class SelectFunctionButtonTouchListener implements View.OnClickListener, View.OnTouchListener, View.OnLongClickListener {
-    protected class SelectFunctionButtonTouchListener implements View.OnClickListener, View.OnLongClickListener {
+    protected class SelectLocoButtonTouchListener implements View.OnClickListener, View.OnLongClickListener {
         int whichThrottle;
 
-        protected SelectFunctionButtonTouchListener(int new_whichThrottle) {
+        protected SelectLocoButtonTouchListener(int new_whichThrottle) {
             whichThrottle = new_whichThrottle;
         }
 
@@ -5567,14 +5581,13 @@ public class ThrottleActivity extends AppCompatActivity implements
         }
     } // end doDeviceButtonSound()
 
-    protected class FunctionButtonTouchListener implements View.OnTouchListener {
+    protected class FunctionButtonTouchListener implements View.OnClickListener, View.OnTouchListener {
         int function;
         int whichThrottle;
         boolean leadOnly;       // function only applies to the lead loco
         boolean trailOnly;      // function only applies to the trail loco (future)
         boolean followLeadFunction;       // function only applies to the locos that have been set to follow the function
         String lab;
-//        Integer functionNumber = -1;
 
         protected FunctionButtonTouchListener(int new_function, int new_whichThrottle) {
             this(new_function, new_whichThrottle, "");
@@ -5627,6 +5640,27 @@ public class ThrottleActivity extends AppCompatActivity implements
             return (true);
         }
 
+        // button handling is normally done by the onTouch
+        // the onClick has been added to support voice commands
+        @Override
+        public void onClick(View v) {
+            mainapp.exitDoubleBackButtonInitiated = 0;
+            // threaded_application.logging(activityName + ": onTouch(): func " + function + " action " +
+
+            // make the click sound once
+                v.playSoundEffect(SoundEffectConstants.CLICK);
+                mainapp.buttonVibration();
+
+            handleAction(MotionEvent.ACTION_DOWN);
+
+            // Schedule the release action after a short delay (e.g., 150ms)
+            new Handler(Looper.getMainLooper()).postDelayed(this::stopAction, 150);
+        }
+
+        private void stopAction() {
+            handleAction(MotionEvent.ACTION_UP);
+        }
+
         private void handleAction(int action) {
 //            threaded_application.logging(activityName + ": handleAction(): action: " + action );
             int isLatching = consist_function_latching_type.NA;  // only used for the special consist function matching
@@ -5635,23 +5669,6 @@ public class ThrottleActivity extends AppCompatActivity implements
                 case MotionEvent.ACTION_DOWN: {
                     //noinspection SwitchStatementWithTooFewBranches
                     switch (this.function) {
-//                        case function_button.STOP:
-//                            setAutoIncrementOrDecrement(whichThrottle, auto_increment_or_decrement_type.OFF);
-//
-//                            setStopButton(whichThrottle, true);
-//
-//                            if (isPauseSpeeds[whichThrottle] == pause_speed_type.TO_ZERO) {
-//                                isPauseSpeeds[whichThrottle] = pause_speed_type.ZERO;
-//                            } else if (isPauseSpeeds[whichThrottle] == pause_speed_type.TO_RETURN) {
-//                                isPauseSpeeds[whichThrottle] = pause_speed_type.INACTIVE;
-//                            } else if ((getSpeed(whichThrottle) == 0)
-//                                    && (isPauseSpeeds[whichThrottle] == pause_speed_type.ZERO)) {
-//                                disablePauseSpeed(whichThrottle);
-//                            }
-//
-//                            speedUpdateAndNotify(whichThrottle, 0);
-//                            break;
-
                         case function_button.SPEED_LABEL:  // specify which throttle the volume button controls
                             if (getConsist(whichThrottle).isActive() && !(IS_ESU_MCII && isEsuMc2Stopped)) { // only assign if Active and, if an ESU MCII not in Stop mode
                                 whichVolume = whichThrottle;
@@ -5675,9 +5692,6 @@ public class ThrottleActivity extends AppCompatActivity implements
                 // handle stopping of function on key-up
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
-//                    if (function == function_button.STOP) {
-//                        setStopButton(whichThrottle, false);
-//                    } else
                     if (function < direction_button.LEFT) { // only process UP event if this is a "function" button
                         isLatching = setFunctionButtonState(whichThrottle, function, false);  //special handling for when using the default function labels, and one of 'Special' function following options
                         sendFunctionToConsistLocos(whichThrottle, function, lab, button_press_message_type.UP, leadOnly, trailOnly, followLeadFunction, isLatching);
@@ -6209,7 +6223,7 @@ public class ThrottleActivity extends AppCompatActivity implements
 
         DirectionButtonTouchListener directionButtonTouchListener;
         FunctionButtonTouchListener functionButtonTouchListener;
-        SelectFunctionButtonTouchListener selectFunctionButtonTouchListener;
+        SelectLocoButtonTouchListener selectLocoButtonTouchListener;
         ArrowSpeedButtonTouchListener arrowSpeedButtonTouchListener;
 
         initialiseArrays();
@@ -6247,10 +6261,10 @@ public class ThrottleActivity extends AppCompatActivity implements
             bSelects[throttleIndex] = findViewById(button_select_loco_resource_ids.getResourceId(throttleIndex,0));
             tvbSelectsLabels[throttleIndex] = findViewById(loco_label_resource_ids.getResourceId(throttleIndex,0));
             bSelects[throttleIndex].setClickable(true);
-            selectFunctionButtonTouchListener = new SelectFunctionButtonTouchListener(throttleIndex);
-            bSelects[throttleIndex].setOnClickListener(selectFunctionButtonTouchListener);
+            selectLocoButtonTouchListener = new SelectLocoButtonTouchListener(throttleIndex);
+            bSelects[throttleIndex].setOnClickListener(selectLocoButtonTouchListener);
 //            bSelects[throttleIndex].setOnTouchListener(sfbt);
-            bSelects[throttleIndex].setOnLongClickListener(selectFunctionButtonTouchListener);  // Consist Light Edit
+            bSelects[throttleIndex].setOnLongClickListener(selectLocoButtonTouchListener);  // Consist Light Edit
 
 //            tvLeftDirectionIndicators[throttleIndex] = findViewById(loco_left_direction_indication_resource_ids.getResourceId(throttleIndex,0));
 //            tvRightDirectionIndicators[throttleIndex] = findViewById(loco_right_direction_indication_resource_ids.getResourceId(throttleIndex,0));
@@ -6263,6 +6277,7 @@ public class ThrottleActivity extends AppCompatActivity implements
                 bRightSpeeds[throttleIndex].setOnLongClickListener(arrowSpeedButtonTouchListener);
                 bRightSpeeds[throttleIndex].setOnTouchListener(arrowSpeedButtonTouchListener);
                 bRightSpeeds[throttleIndex].setOnClickListener(arrowSpeedButtonTouchListener);
+                bRightSpeeds[throttleIndex].setText(speedButtonUpText);
 
                 bLeftSpeeds[throttleIndex] = findViewById(left_speed_button_resource_ids.getResourceId(throttleIndex,0));
                 bLeftSpeeds[throttleIndex].setClickable(true);
@@ -6270,6 +6285,7 @@ public class ThrottleActivity extends AppCompatActivity implements
                 bLeftSpeeds[throttleIndex].setOnLongClickListener(arrowSpeedButtonTouchListener);
                 bLeftSpeeds[throttleIndex].setOnTouchListener(arrowSpeedButtonTouchListener);
                 bLeftSpeeds[throttleIndex].setOnClickListener(arrowSpeedButtonTouchListener);
+                bLeftSpeeds[throttleIndex].setText(speedButtonDownText);
 
             } catch (Exception ex) {
                 threaded_application.logging(activityName + ": onCreate(): Exception: " + ex.getMessage());
@@ -6285,6 +6301,7 @@ public class ThrottleActivity extends AppCompatActivity implements
             bStops[throttleIndex] = findViewById(button_stop_resource_ids.getResourceId(throttleIndex,0));
             StopButtonTouchListener stopButtonTouchListener = new StopButtonTouchListener(throttleIndex);
             bStops[throttleIndex].setOnTouchListener(stopButtonTouchListener);
+            bStops[throttleIndex].setOnClickListener(stopButtonTouchListener);
 
             bReverses[throttleIndex] = findViewById(button_rev_resource_ids.getResourceId(throttleIndex,0));
             directionButtonTouchListener = new DirectionButtonTouchListener(direction_button.RIGHT, throttleIndex);
@@ -6293,6 +6310,9 @@ public class ThrottleActivity extends AppCompatActivity implements
             functionButtonTouchListener = new FunctionButtonTouchListener(function_button.SPEED_LABEL, throttleIndex);
             View v = findViewById(speed_cell_resource_ids.getResourceId(throttleIndex,0));
             v.setOnTouchListener(functionButtonTouchListener);
+//            functionButtonClickListener = new FunctionButtonClickListener(function_button.SPEED_LABEL, throttleIndex);
+//            v.setOnClickListener(functionButtonClickListener);
+            v.setOnClickListener(functionButtonTouchListener);
 
             // set up listeners for all throttles
             ThrottleSeekBarListener thl;
@@ -6906,6 +6926,7 @@ public class ThrottleActivity extends AppCompatActivity implements
             if (functionButtonViewGroups[whichThrottle] != null) {
                 ViewGroup tv; // group
                 ViewGroup r; // row
+//                FunctionButtonClickListener functionButtonClickListener;
                 FunctionButtonTouchListener functionButtonTouchListener;
                 Button b; // button
                 int k = 0; // button count
@@ -6955,9 +6976,13 @@ public class ThrottleActivity extends AppCompatActivity implements
                                 functionButtonMap.put(func, b); // save function to button
                                 // mapping
                                 String bt = function_labels_temp.get(func);
+                                if (bt==null) bt="";
 
+//                                functionButtonClickListener = new FunctionButtonClickListener(func, whichThrottle, bt);
+//                                b.setOnClickListener(functionButtonClickListener);
                                 functionButtonTouchListener = new FunctionButtonTouchListener(func, whichThrottle, bt);
                                 b.setOnTouchListener(functionButtonTouchListener);
+                                b.setOnClickListener(functionButtonTouchListener);
 
                                 // if there is a long first word or the total length is long, reduce the font size
                                 String [] words = bt.split(" ");

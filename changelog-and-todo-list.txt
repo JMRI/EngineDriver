@@ -30,6 +30,8 @@
       * gradle update to 9.5.3 + updated versions of some of the libraries
       * Linting
       * Updated the icons and included the missing monochrome version
+      * Improved, but still basic, support for voice commands on the Throttle Screen when using the Android 'Voice Access' feature
+      * Added preferences to change the labels for the Increase/Decrease speed buttons
 **Version 2.44.236
 * New Features
       * Shrink Route long button labels.  (Doesn't work on early versions of Android.)
@@ -1228,22 +1230,22 @@
  *   TODO: Continue converting the three old style themes/styles to the reusable format.
  *   TODO: Move most, if not all, toasts to the custom toast. Especially the longer ones.  This is largely done now.
  *   TODO: BUG. The app icon action does not work, as probably expected, in the secondary screens.
- *   TODO: Separate/isolate the throttle speeds from the slider positions. This will be a major piece of work.
- * intro
+ *   TODO: Separate/isolate the throttle speeds from the slider positions. This will be a major piece of work, but would be a step in being able to kill the throttle app on low memory and recover on restart.
+ * intro_activity
  *   TODO: If saved preferences found, prompt for import and short circuit the intro. Unless this is a reload, this is unlikely as the folder is not created till the app runs the first time, so you can't pre load the saved preferences in the folder.
- * web
+ * WebActivity
  *   TODO: allow user to specify initial zoom-level of each web view
  *   TODO: allow zoom out more than the page width. ??? Not sure what this means.
  *   TODO: move to the new way to detect swipes (see routes.java and turnouts.java). Previous attempt disabled swipes entirely.
- * routes
- *   TODO: shrink button text if longer than x. - Fixed for later versions of Android.  Need to work out why it doesn't work for early versions.
+ * RoutesActivity
+ *   TODO: shrink button text if longer than x. - Fixed for later versions of Android.  Need to work out why it doesn't work for early Android versions.
  *   TODO: determine why double-click needed sometimes
- * turnouts
+ * TurnoutsActivity
  *   TODO: add state-based color (maybe just for colorful theme?)
  *   TODO: support client entry/edit of username for servers without usernames
- *   TODO: combine loco control and turnout control in one page
+ *   TODO: combine loco control and turnout control in one page [duplicate of a todo below]
  *   TODO: why don't manual MRC Turnout updates update the list?
- * connection
+ * ConnectionActivity
  *   TODO: provide for adding/editing names of recent connections
  *   TODO: add "Check for Updates" link to first menu and to About page.
  *   TODO: Add DCC-EX to "Auto-connect to first server?"
@@ -1258,8 +1260,8 @@
  *   TODO: when MT+ received, if the loco is in a consist, request the consist address also
  *   TODO: rewrite readTimer logic, to start back up rather than creating a new one
  *   TODO: check for error on send and do something with it
- * throttle:
- *   TODO: Add option to send a real eStop
+ * ThrottleActivity:
+ *   TODO: Add option to send a real eStop.  [Need to check, but I think it already does.]
  *   TODO: If server returns Roster with empty function list, don't show the ED defaults, see MRC
  *   TODO: add random speed adjustments (to avoid monotonous sound)
  *   TODO: add voice control
@@ -1281,14 +1283,14 @@
  *   TODO: work out how to fully support the gamepads on the Turnouts and Routes pages.  Android reports a different id for the device.
  *   TODO: add the ability to support custom gamepad configs
  *   TODO: add the ability for the keyboard type to send custom commands.  e.g. everything between quotes(") is sent to the CS unaltered.
- *   TODO: the keyboard commands for sending the next command to a specific throttle assume that first throttle has a loco on it.  Change this behaviour so the it always sends to the specific throttle, even if no loco on any give throttle.
+ *   TODO: the keyboard commands for sending the next command to a specific throttle assume that first throttle has a loco on it.  Change this behaviour so the it always sends to the specific throttle, even if no loco on any given throttle.
  * In Phone Loco Sounds (throttle):
- *   TODO: move code to a separate class. This is now partly done, but the variables are still in t_a
+ *   TODO: move code to a separate class. [This is now partly done, but the variables are still in t_a]
  *   TODO: custom sound profiles to be able to specify/override the momentum delay
  *   TODO: work out when to play the engine shut down sounds
  *   TODO: link each loco address to a specific Sound Profile / remember Sound Profile used for each loco address
  *   TODO: load and play the intermediate step/notch engine sounds
- * select_loco:
+ * SelectLocoActivity:
  *   TODO: allow user to specify which loco to get labels from
  *   TODO: manually create roster entries (function labels) and store on device - In Phone Roster
  *   TODO: handle roster entry names with forward slash
@@ -1296,25 +1298,25 @@
  *   TODO: disconnect connections made by roster stuff
  *   TODO: simplify select_loco by removing handler
  *   TODO: for "auto" handle the Digitrax numbering, i.e. 1-128 is short
- *   TODO: add the ability (somehow) to deslect a loco but stay on the Select Loco screen.  Largly done with the'Return' button consist edit screen.
+ *   TODO: add the ability (somehow) to de-select a loco but stay on the Select Loco screen.  [Largely done with the 'Return' button on the consist edit screen.]
  *   TODO: BUG. Work out why the function buttons sometime disappear when selecting a recent loco.
  * recent locos / internal roster
  *   TODO: allow downloading of filtered roster list
  *   TODO: download the images when you download the full roster
  *   TODO: edit/save/auto-restore 'local' function definitions for individual locos
- * consist edit:
+ * ConsistEditActivity:
  *   TODO: add swipe action or other action to change the lights and remove the Consist Lights edit page entirely
- *   TODO: let user explicitly choose the loco to pull function labels from
- * DCC-EX screen
+ *   TODO: let user explicitly choose the loco to pull function labels from [related to a select_loco todo.]
+ * DccexActivity
  *   TODO: look at adding the DCC-EX screen to the left/right swipe.
  *   TODO: the number of tracks/outputs is not refreshed when the app is closed, opened again, and connected to a CS that has a different number of outputs
- * preferences:
+ * PreferencesActivity:
  *   TODO: reload the throttle screen if the number of speed steps is changed.
  *   TODO: work out why reusable_toolbar_button_cv19_consist_states and reusable_toolbar_button_dccex_consist_states cause crashes in older version of Android. And remove the workaround currently in place
  * children's timer:
  *   TODO: Alternate version.  Allow the selection of locos, but only from a filtered roster.  Unlimited time. Routes and Points would be available.
  * Fast Clock
- *   TODO: Interpolate the time changes between the responses received from the server
+ *
  * log_viewer:
  *
  *

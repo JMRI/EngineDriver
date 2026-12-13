@@ -352,6 +352,26 @@
                     android:summary="@string/prefDisplaySpeedArrowsSummary"
                     android:title="@string/prefDisplaySpeedArrowsTitle" />
 
+                <EditTextPreference
+                    android:defaultValue="@string/UpButton"
+                    android:dialogTitle="@string/prefSpeedArrowUpLabelTitle"
+                    android:inputType="text"
+                    android:key="prefSpeedArrowUpLabel"
+                    android:layout="@layout/preference_item_common_no_icon"
+                    android:maxLines="1"
+                    android:summary="@string/prefSpeedArrowUpLabelSummary"
+                    android:title="@string/prefSpeedArrowUpLabelTitle" />
+
+                <EditTextPreference
+                    android:defaultValue="@string/DownButton"
+                    android:dialogTitle="@string/prefSpeedArrowDownLabelTitle"
+                    android:inputType="text"
+                    android:key="prefSpeedArrowDownLabel"
+                    android:layout="@layout/preference_item_common_no_icon"
+                    android:maxLines="1"
+                    android:summary="@string/prefSpeedArrowDownLabelSummary"
+                    android:title="@string/prefSpeedArrowDownLabelTitle" />
+
                 <SwitchPreferenceCompat
                     android:defaultValue="@bool/prefHideSliderDefaultValue"
                     android:key="prefHideSlider"
