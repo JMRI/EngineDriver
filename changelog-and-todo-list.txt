@@ -1,4 +1,4 @@
-**Version 2.44.240
+**Version 2.45.240
 **Version 2.44.238
 * New Features
       * WiFi Toolbar button and menu item on the connection screen. Takes you to the Android WiFi setup page
