@@ -16,11 +16,20 @@
       * ESU MC II, semi-realistic layout: a speed report for one throttle could move the slider, target speed and knob of the throttle with the knob.
       * DCC-EX over UDP: one response that could not be processed stopped all later responses. Also, the second of two commands in one packet was lost.
       * Phones set to Turkish or Azerbaijani: function labels, consist function following and some name checks did not match (e.g. 'Light' became 'LİGHT').
+      * WiThrottle and DCC-EX: after the server or JMRI stopped, the app showed the reconnection screen but stopped trying to reconnect when the server sent no heartbeat.
+      * WiThrottle and DCC-EX: a message that could not be processed stopped all later messages from the server, and reconnecting then failed.
+      * Short or incomplete messages from the server could stop all later messages being processed.
+      * Messages could be sent out of order, so a loco could be left at an older speed.
+      * Connecting to a command station access point with no internet failed the first time when the app was not allowed to use mobile data (the default).
+      * Fast clock: it ran at the wrong speed when the rate was not 1, and showed a nonsense time when JMRI stopped the clock.
+      * Routes: an update for a route not in the list changed the state shown for the last route.
+      * Tapping the 'running in the background' notification now returns to the running app, on Android 8 to 10 too.
       * Bug fix for the 'return' from the consist edit page
       * Bug fix for when using functions on trailing locos in a consist that is on another throttle.
       * Bug Fix - unreported bug in 'Complex' and 'Special' 'Consist Follow Functions' feature that would prevent them from ever working.
 * Other
       * DCC-EX: each loco broadcast now updates only the functions that changed, rather than all 32, and long lists (roster, turnouts) are split much faster.
+      * Smoother scrolling of the recent turnouts list.
       * added 'NUCLEO' to the DCC-EX server types that show the 'Web' menu option
       * Specific support for the alps M30
       * Added a close button to the Preferences screen
