@@ -1,4 +1,8 @@
 **Version 2.45.240
+* New Features
+* Bug Fixes
+      * Stop buttons were incorrectly hidden if the sliders were hidden.
+* Other
 **Version 2.44.238
 * New Features
       * WiFi Toolbar button and menu item on the connection screen. Takes you to the Android WiFi setup page
