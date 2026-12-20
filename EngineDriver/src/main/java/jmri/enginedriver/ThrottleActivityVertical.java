@@ -278,11 +278,11 @@ public class ThrottleActivityVertical extends ThrottleActivity {
         for (int throttleIndex = 0; throttleIndex < mainapp.maxThrottlesCurrentScreen; throttleIndex++) {
 
             //show sliders and speed buttons based on pref
-            int thisSlidersVisible = ( (prefHideSlider) || ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE)) ) ? View.GONE : View.VISIBLE;
-//            llSetSpeeds[throttleIndex].setVisibility(thisSlidersVisible);
+            int thisSliderVisible = ( (prefHideSlider) || ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE)) ) ? View.GONE : View.VISIBLE;
+            vsbSpeeds[throttleIndex].setVisibility(thisSliderVisible);
 
-            bStops[throttleIndex].setVisibility(thisSlidersVisible);
-            vsbSpeeds[throttleIndex].setVisibility(thisSlidersVisible);
+            int thisStopVisible = ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE)) ? View.GONE : View.VISIBLE;
+            bStops[throttleIndex].setVisibility(thisStopVisible);
         }
 
         // update the direction indicators

@@ -350,9 +350,11 @@ public class ThrottleActivityHorizontalSwitching extends ThrottleActivity {
             int sliderMargin = threaded_application.getIntPrefValue(prefs, "prefLeftSliderMargin", getApplicationContext().getResources().getString(R.string.prefSliderLeftMarginDefaultValue));
 
             //show sliders and speed buttons based on prefs
-            int thisSubsequentSlidersAndSpeedButtonsVisible = ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE)) ? View.GONE : View.VISIBLE;
-            llSetSpeeds[throttleIndex].setVisibility(thisSubsequentSlidersAndSpeedButtonsVisible);
-            bStops[throttleIndex].setVisibility(thisSubsequentSlidersAndSpeedButtonsVisible);
+            int thisSliderVisible = ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE)) ? View.GONE : View.VISIBLE;
+            llSetSpeeds[throttleIndex].setVisibility(thisSliderVisible);
+
+            int thisStopVisible = ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE)) ? View.GONE : View.VISIBLE;
+            bStops[throttleIndex].setVisibility(thisStopVisible);
 
             hsbSwitchingSpeeds[throttleIndex].setVisibility(sliderVisible);
             bLeftSpeeds[throttleIndex].setVisibility(speedButtonsVisible);

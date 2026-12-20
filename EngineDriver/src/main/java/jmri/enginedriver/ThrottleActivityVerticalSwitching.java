@@ -354,10 +354,11 @@ public class ThrottleActivityVerticalSwitching extends ThrottleActivity {
             vsbSwitchingSpeeds[throttleIndex].setVisibility(sliderVisible);
 
             //show sliders and speed buttons based on prefs
-            int thisSlidersVisible = ( (prefHideSlider) || ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE))) ? View.GONE : View.VISIBLE;
+            int thisSliderVisible = ( (prefHideSlider) || ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE))) ? View.GONE : View.VISIBLE;
+            vsbSwitchingSpeeds[throttleIndex].setVisibility(thisSliderVisible);
 
-            bStops[throttleIndex].setVisibility(thisSlidersVisible);
-            vsbSwitchingSpeeds[throttleIndex].setVisibility(thisSlidersVisible);
+            int thisStopVisible = ((throttleIndex > 0) && (subsequentSlidersAndSpeedButtonsVisible == View.GONE)) ? View.GONE : View.VISIBLE;
+            bStops[throttleIndex].setVisibility(thisStopVisible);
         }
 
         // update the direction indicators
