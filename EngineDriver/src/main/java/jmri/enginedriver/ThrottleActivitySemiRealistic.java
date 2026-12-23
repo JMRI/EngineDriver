@@ -1365,6 +1365,24 @@ public class ThrottleActivitySemiRealistic extends ThrottleActivity {
     }
 
     @Override
+    protected void stopAutomaticSpeedChanges(int whichThrottle) {
+        super.stopAutomaticSpeedChanges(whichThrottle);
+        semiRealisticTargetSpeedUpdateHandlers[whichThrottle].removeCallbacksAndMessages(null);
+        stopSemiRealisticThrottleSpeedButtonRepeater(whichThrottle);
+    }
+
+    // move the sliders to where the desk screen left the loco, so the next touch does not jump
+    @Override
+    protected void syncAfterCab(int whichThrottle) {
+        int speed = getSpeed(whichThrottle);
+        targetDirections[whichThrottle] = getDirection(whichThrottle);
+        targetSpeeds[whichThrottle] = speed;
+        prevTargetSpeeds[whichThrottle] = speed;
+        semiRealisticThrottleSliderPositionUpdate(whichThrottle, speed);
+        showTargetDirectionIndication(whichThrottle);
+    }
+
+    @Override
     void incrementBrakeSliderPosition(int whichThrottle) {
         updateBrakeSliderAndTargetSpeed(whichThrottle, 1);
     }

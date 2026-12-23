@@ -1820,5 +1820,41 @@
     <string name="plus10">+10</string>
 <!--    <string name="minusEmoji">➖</string>-->
 <!--    <string name="plusEmoji">➕</string>-->
+
+    <!-- locomotive desk screen -->
+    <string name="cabTitle">Locomotive Desk</string>
+    <string name="cabClose">Back</string>
+    <string name="cabPhoto">Photo</string>
+    <string name="cabZones">Edit</string>
+    <string name="cabStop">STOP</string>
+    <string name="cabDone">Done</string>
+    <string name="cabBrake">Brake</string>
+    <string name="cabReverser">Reverser</string>
+    <string name="cabTraction">Power</string>
+    <string name="cabBrakeMore">Brake +</string>
+    <string name="cabBrakeLess">Brake −</string>
+    <string name="cabTractionMore">Power +</string>
+    <string name="cabTractionLess">Power −</string>
+    <string name="cabForward">Forward</string>
+    <string name="cabReverse">Reverse</string>
+    <string name="cabNeutralShort">N</string>
+    <string name="cabStatus">%1$s — speed %2$d/126</string>
+    <string name="cabSimulation">Simulation</string>
+    <string name="cabDrawZone">Drag a rectangle over the selected lever</string>
+    <string name="cabStopBeforeReversing">Stop the train before reversing</string>
+    <string name="cabReleaseBrakeFirst">Release the brake first</string>
+    <string name="cabSelectDirectionFirst">Select Forward or Reverse first</string>
+    <string name="cabPhotoFailed">Could not load the photo</string>
+    <string name="prefCabSummary">Drive from a photo of a locomotive desk</string>
+    <string name="prefCabImportPhotoTitle">Import the desk photo</string>
+    <string name="prefCabImportPhotoSummary">Choose a photo of a locomotive desk, then place the zones</string>
+    <string name="prefCabEditZonesTitle">Edit the zones</string>
+    <string name="prefCabEditZonesSummary">Draw the brake, reverser and power zones. To drive a loco, open the desk from the throttle screen menu.</string>
+    <string name="prefCabAccelerationInertiaTitle">Acceleration inertia (seconds)</string>
+    <string name="prefCabAccelerationInertiaSummary">Time from stop to maximum speed at full power</string>
+    <string name="prefCabBrakingInertiaTitle">Braking inertia (seconds)</string>
+    <string name="prefCabBrakingInertiaSummary">Time from maximum speed to stop at full brake</string>
+    <string name="prefCabAccelerationInertiaDefaultValue">30</string>
+    <string name="prefCabBrakingInertiaDefaultValue">15</string>
 </resources>
 

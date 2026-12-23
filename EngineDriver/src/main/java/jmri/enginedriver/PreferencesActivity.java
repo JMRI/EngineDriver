@@ -2509,6 +2509,14 @@ public class PreferencesActivity extends AppCompatActivity implements Preference
             if (preference.getKey().equals("prefBackgroundImageFileNameImagePicker")) {
                 parentActivity.loadImageFromGallery();
                 return true;
+            } else if (preference.getKey().equals("prefCabImportPhoto")) {
+                startActivity(new Intent(parentActivity, CabActivity.class)
+                        .putExtra(CabActivity.EXTRA_IMPORT_PHOTO, true));
+                return true;
+            } else if (preference.getKey().equals("prefCabEditZones")) {
+                startActivity(new Intent(parentActivity, CabActivity.class)
+                        .putExtra(CabActivity.EXTRA_EDIT_ZONES, true));
+                return true;
             } else {
                 super.onPreferenceTreeClick(preference);
             }

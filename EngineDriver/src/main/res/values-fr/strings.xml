@@ -1338,4 +1338,38 @@
     <string name="pause">Pause</string>
     <string name="resume">Pause</string>
 
+
+    <!-- locomotive desk screen -->
+    <string name="cabTitle">Pupitre de locomotive</string>
+    <string name="cabClose">Retour</string>
+    <string name="cabPhoto">Photo</string>
+    <string name="cabZones">Édition</string>
+    <string name="cabStop">ARRÊT</string>
+    <string name="cabDone">Terminer</string>
+    <string name="cabBrake">Frein</string>
+    <string name="cabReverser">Inverseur</string>
+    <string name="cabTraction">Traction</string>
+    <string name="cabBrakeMore">Frein +</string>
+    <string name="cabBrakeLess">Frein −</string>
+    <string name="cabTractionMore">Accél. +</string>
+    <string name="cabTractionLess">Accél. −</string>
+    <string name="cabForward">Avant</string>
+    <string name="cabReverse">Arrière</string>
+    <string name="cabNeutralShort">N</string>
+    <string name="cabStatus">%1$s — vitesse %2$d/126</string>
+    <string name="cabSimulation">Simulation</string>
+    <string name="cabDrawZone">Tracez un rectangle sur le levier choisi</string>
+    <string name="cabStopBeforeReversing">Arrêtez le train avant d\'inverser</string>
+    <string name="cabReleaseBrakeFirst">Desserrez d\'abord le frein</string>
+    <string name="cabSelectDirectionFirst">Choisissez d\'abord Avant ou Arrière</string>
+    <string name="cabPhotoFailed">Impossible de charger la photo</string>
+    <string name="prefCabSummary">Conduire à partir d\'une photo de pupitre</string>
+    <string name="prefCabImportPhotoTitle">Importer la photo du pupitre</string>
+    <string name="prefCabImportPhotoSummary">Choisir une photo de pupitre, puis placer les zones</string>
+    <string name="prefCabEditZonesTitle">Modifier les zones</string>
+    <string name="prefCabEditZonesSummary">Tracer les zones frein, inverseur et traction. Pour conduire une locomotive, ouvrez le pupitre depuis le menu de la manette.</string>
+    <string name="prefCabAccelerationInertiaTitle">Inertie à l\'accélération (secondes)</string>
+    <string name="prefCabAccelerationInertiaSummary">Temps de l\'arrêt à la vitesse maximale, à pleine traction</string>
+    <string name="prefCabBrakingInertiaTitle">Inertie au freinage (secondes)</string>
+    <string name="prefCabBrakingInertiaSummary">Temps de la vitesse maximale à l\'arrêt, à plein frein</string>
 </resources>

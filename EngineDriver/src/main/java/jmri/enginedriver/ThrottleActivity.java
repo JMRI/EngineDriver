@@ -411,6 +411,7 @@ public class ThrottleActivity extends AppCompatActivity implements
     protected float[] limitSpeedSliderScalingFactors;
     protected int[] limitSpeedMax = {100, 100, 100, 100, 100, 100};
     protected boolean[] limitedJump = {false, false, false, false, false, false};
+    private int cabThrottle = -1; // throttle handed to the desk screen
 
     protected Button[] bMutes;
 //    soundsIsMuted array moved to t_a
@@ -6088,6 +6089,10 @@ public class ThrottleActivity extends AppCompatActivity implements
         threaded_application.logging(activityName + ": onResume(): called");
         super.onResume();
         threaded_application.activityResumed(activityName);
+        if (cabThrottle >= 0) {
+            syncAfterCab(cabThrottle);
+            cabThrottle = -1;
+        }
         mainapp.removeNotification();
 
         mainapp.applyTheme(this);
@@ -7262,6 +7267,35 @@ public class ThrottleActivity extends AppCompatActivity implements
         return super.onCreateOptionsMenu(menu);
     }
 
+    // open the locomotive desk screen on the throttle last used
+    private void startCabActivity() {
+        Intent in = new Intent().setClass(this, CabActivity.class);
+        int whichThrottle = mainapp.whichThrottleLastTouch;
+        if (!getConsist(whichThrottle).isActive()) {
+            whichThrottle = 0;
+            while (whichThrottle < mainapp.maxThrottlesCurrentScreen - 1 && !getConsist(whichThrottle).isActive()) {
+                whichThrottle++;
+            }
+        }
+        if (getConsist(whichThrottle).isActive()) { // otherwise the desk only simulates
+            stopAutomaticSpeedChanges(whichThrottle);
+            cabThrottle = whichThrottle;
+            in.putExtra(CabActivity.EXTRA_THROTTLE, whichThrottle);
+            in.putExtra(CabActivity.EXTRA_SPEED, getSpeed(whichThrottle));
+            in.putExtra(CabActivity.EXTRA_DIRECTION, getDirection(whichThrottle));
+        }
+        startActivity(in);
+        ConnectionActivity.overridePendingTransition(this, R.anim.fade_in, R.anim.fade_out);
+    }
+
+    /** Stop any speed ramp still running on this screen, so it does not fight the desk screen. */
+    protected void stopAutomaticSpeedChanges(int whichThrottle) {
+        setAutoIncrementOrDecrement(whichThrottle, auto_increment_or_decrement_type.OFF);
+    }
+
+    /** Back from the desk screen: the speed and direction may have changed. */
+    protected void syncAfterCab(int whichThrottle) { }
+
     @SuppressLint({"NonConstantResourceId", "ApplySharedPref"})
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -7309,6 +7343,10 @@ public class ThrottleActivity extends AppCompatActivity implements
             in = new Intent().setClass(this, WiThrottleCvProgrammerActivity.class);
             startActivity(in);
             ConnectionActivity.overridePendingTransition(this, R.anim.fade_in, R.anim.fade_out);
+            return true;
+
+        } else if (item.getItemId() == R.id.cab_mnu) {
+            startCabActivity();
             return true;
 
         } else if (item.getItemId() == R.id.settings_mnu) {

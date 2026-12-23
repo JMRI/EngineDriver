@@ -149,6 +149,14 @@
             android:theme="@style/app_theme_black" >
         </activity>
         <activity
+            android:name=".CabActivity"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:screenOrientation="fullUser"
+            android:label="@string/cabTitle"
+            android:theme="@style/app_theme_black" >
+        </activity>
+        <activity
             android:name=".FunctionSettingsActivity"
             android:alwaysRetainTaskState="true"
             android:launchMode="singleTop"

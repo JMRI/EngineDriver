@@ -208,6 +208,10 @@
                 android:icon="?attr/ed_device_sounds_glyph"
                 android:title="@string/deviceSoundsMenu" />
 
+            <item android:id="@+id/cab_mnu"
+                android:icon="?attr/ed_edit_consist_glyph"
+                android:title="@string/cabTitle" />
+
             <item android:id="@+id/settings_mnu"
                 android:icon="?attr/ed_preferences_glyph"
                 android:title="@string/preferences" />

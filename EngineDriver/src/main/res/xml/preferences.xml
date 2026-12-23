@@ -880,6 +880,57 @@
 
         <PreferenceScreen
             android:icon="?attr/ed_folder_semi_realistic_throttle"
+            android:key="cab_preferences"
+            android:layout="@layout/preference_item_common_icon_left"
+            android:persistent="false"
+            android:summary="@string/prefCabSummary"
+            android:title="@string/cabTitle">
+
+            <PreferenceCategory
+                android:icon="@drawable/glyph_preference_category_semi_realistic_throttle"
+                android:layout="@layout/preference_category_icon_left"
+                android:title="@string/cabTitle">
+
+                <Preference
+                    android:key="prefCabImportPhoto"
+                    android:layout="@layout/preference_item_common_no_icon"
+                    android:persistent="false"
+                    android:summary="@string/prefCabImportPhotoSummary"
+                    android:title="@string/prefCabImportPhotoTitle" />
+
+                <Preference
+                    android:key="prefCabEditZones"
+                    android:layout="@layout/preference_item_common_no_icon"
+                    android:persistent="false"
+                    android:summary="@string/prefCabEditZonesSummary"
+                    android:title="@string/prefCabEditZonesTitle" />
+
+                <EditTextPreference
+                    android:defaultValue="@string/prefCabAccelerationInertiaDefaultValue"
+                    android:dialogLayout="@layout/preference_dialog_layout_number_unsigned_integer_length_3"
+                    android:dialogTitle="@string/prefCabAccelerationInertiaTitle"
+                    android:key="prefCabAccelerationInertia"
+                    android:layout="@layout/preference_item_common_no_icon"
+                    android:summary="@string/prefCabAccelerationInertiaSummary"
+                    android:title="@string/prefCabAccelerationInertiaTitle" />
+
+                <EditTextPreference
+                    android:defaultValue="@string/prefCabBrakingInertiaDefaultValue"
+                    android:dialogLayout="@layout/preference_dialog_layout_number_unsigned_integer_length_3"
+                    android:dialogTitle="@string/prefCabBrakingInertiaTitle"
+                    android:key="prefCabBrakingInertia"
+                    android:layout="@layout/preference_item_common_no_icon"
+                    android:summary="@string/prefCabBrakingInertiaSummary"
+                    android:title="@string/prefCabBrakingInertiaTitle" />
+            </PreferenceCategory>
+        </PreferenceScreen>
+
+        <PreferenceCategory
+            android:title="divider"
+            android:layout="@layout/preference_category_divider"/>
+
+        <PreferenceScreen
+            android:icon="?attr/ed_folder_semi_realistic_throttle"
             android:key="semi_realistic_throttle_preferences"
             android:layout="@layout/preference_item_common_icon_left"
             android:persistent="false"

@@ -39,8 +39,9 @@ public interface activity_id_type {
     int INTRO =                     18;
     int LOG_VIEWER =                19;
     int ADVANCED_CONSIST_TOOL =     20;
+    int CAB =                       21;
 
     // these allow for additional handlers that are not included broadcasts to all activities
     int MIN =                        0;
-    int MAX =                       20;
+    int MAX =                       21;
 }
